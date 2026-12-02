@@ -40,16 +40,13 @@ a:focus-visible{outline:3px solid var(--me);outline-offset:3px;border-radius:8px
 h1{margin:18px 0 0;font-size:clamp(32px,9.5vw,42px);line-height:1.25;letter-spacing:.04em}
 .sub{margin:6px 0 0;font-size:13px;color:var(--sub);letter-spacing:.12em}
 .lead{margin:16px auto 0;max-width:22em;font-size:15px;font-weight:700}
-/* 公式バッジ（形・色は変えず、動かさない） */
-.badges{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;margin:20px auto 0}
-.bd{display:block;line-height:0;text-decoration:none;border-radius:10px}
-.bd img{display:block}
-.bd-i img{height:48px;width:auto}
-.bd-a img{height:70px;width:auto;margin:-11px -10px}
-.bd .fb{display:none}
-.bd.nb-fb img{display:none}
-.bd.nb-fb .fb{display:flex;align-items:center;justify-content:center;gap:8px;width:168px;height:50px;border-radius:999px;background:var(--acc);color:#fff;font-size:15px;font-weight:700;line-height:1;box-shadow:0 6px 14px var(--sh)}
-.fb svg{width:15px;height:15px;flex:none}
+/* ストアボタン */
+.stores{display:flex;gap:10px;margin:20px auto 0;max-width:380px}
+.st{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 10px;border-radius:999px;color:#fff;text-decoration:none;font-size:15px;font-weight:700;white-space:nowrap;box-shadow:0 6px 14px var(--sh)}
+.st svg{width:14px;height:14px;flex:none}
+.st-i{background:var(--ink)}
+.st-a{background:var(--acc)}
+@media (max-width:359px){.stores{flex-direction:column}.st{flex:none}}
 /* 見出し */
 .sec{margin-top:44px}
 .eyebrow{display:block;text-align:center;font-size:11px;letter-spacing:.3em;color:var(--acc);font-weight:700}
@@ -101,9 +98,9 @@ h2::after{content:"";display:block;width:36px;height:2px;margin:12px auto 0;bord
 <h1 class="ser">哲学者の部屋</h1>
 <p class="sub">哲学者に相談できるAIチャット</p>
 <p class="lead">ソクラテスや老子に、<span class="nb">悩みを相談してみませんか。</span></p>
-<div class="badges">
-<a class="bd bd-i" href="https://apps.apple.com/jp/app/id6830062375" aria-label="App Storeからダウンロード"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/ja-jp" alt="App Storeからダウンロード" onerror="this.parentNode.classList.add('nb-fb')"><span class="fb"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="2.5" y="0.8" width="5" height="8.4" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.1"/><rect x="4.2" y="7.3" width="1.6" height="0.8" rx=".4" fill="currentColor"/></svg>App Store</span></a>
-<a class="bd bd-a" href="https://play.google.com/store/apps/details?id=com.yakipurin.tetsugaku" aria-label="Google Playで手に入れよう"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/ja_badge_web_generic.png" alt="Google Play で手に入れよう" onerror="this.parentNode.classList.add('nb-fb')"><span class="fb"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z" fill="currentColor"/></svg>Google Play</span></a>
+<div class="stores">
+<a class="st st-i" href="https://apps.apple.com/jp/app/id6830062375" aria-label="哲学者の部屋をApp Storeで見る"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="2.5" y="0.8" width="5" height="8.4" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.1"/><rect x="4.2" y="7.3" width="1.6" height="0.8" rx=".4" fill="currentColor"/></svg><span>App Store</span></a>
+<a class="st st-a" href="https://play.google.com/store/apps/details?id=com.yakipurin.tetsugaku" aria-label="哲学者の部屋をGoogle Playで見る"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z" fill="currentColor"/></svg><span>Google Play</span></a>
 </div>
 </header>
 
@@ -120,7 +117,7 @@ h2::after{content:"";display:block;width:36px;height:2px;margin:12px auto 0;bord
 <h2 id="t1" class="ser">できること</h2>
 <ul class="ft">
 <li><div class="shot"><img src="tetsugaku-feat1.jpg" alt="哲学者をえらぶ画面" loading="lazy" width="600" height="780"></div><div class="tx"><span class="num">01</span><h3 class="ser">悩みに合う<span class="nb">哲学者をえらぶ</span></h3><p>43人の哲学者から、話したい相手をえらべます。<span class="nb">「不安」</span><span class="nb">「人間関係」</span>など、悩みからも探せます。</p></div></li>
-<li><div class="shot"><img src="tetsugaku-feat2.jpg" alt="ソクラテスのトーク画面" loading="lazy" width="600" height="780"></div><div class="tx"><span class="num">02</span><h3 class="ser">動くちびキャラと<span class="nb">トーク</span></h3><p>哲学者たちは、ゆるく動くイラストつき。トーク画面で話せます。</p></div></li>
+<li><div class="shot"><img src="tetsugaku-feat2.jpg" alt="ニーチェのトーク画面" loading="lazy" width="600" height="780"></div><div class="tx"><span class="num">02</span><h3 class="ser">動くちびキャラと<span class="nb">トーク</span></h3><p>哲学者たちは、ゆるく動くイラストつき。トーク画面で話せます。</p></div></li>
 <li><div class="shot"><img src="tetsugaku-feat3.jpg" alt="ソクラテスの返事" loading="lazy" width="600" height="780"></div><div class="tx"><span class="num">03</span><h3 class="ser">その哲学者らしく<span class="nb">答えてくれる</span></h3><p>悩みを話すと、その哲学者の考え方と話し方で答えてくれます。</p></div></li>
 <li><div class="shot"><img src="tetsugaku-feat4.jpg" alt="哲学者診断の結果画面" loading="lazy" width="600" height="780"></div><div class="tx"><span class="num">04</span><h3 class="ser">哲学者診断</h3><p>質問に答えるだけで、あなたに近い哲学者がわかります。結果はSNSでシェアできます。</p></div></li>
 </ul>
@@ -133,9 +130,9 @@ h2::after{content:"";display:block;width:36px;height:2px;margin:12px auto 0;bord
 <section class="cta" aria-labelledby="t4">
 <span class="eyebrow">DOWNLOAD</span>
 <h2 id="t4" class="ser">さっそく<span class="nb">相談してみよう</span></h2>
-<div class="badges">
-<a class="bd bd-i" href="https://apps.apple.com/jp/app/id6830062375" aria-label="App Storeからダウンロード"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/ja-jp" alt="App Storeからダウンロード" onerror="this.parentNode.classList.add('nb-fb')"><span class="fb"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="2.5" y="0.8" width="5" height="8.4" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.1"/><rect x="4.2" y="7.3" width="1.6" height="0.8" rx=".4" fill="currentColor"/></svg>App Store</span></a>
-<a class="bd bd-a" href="https://play.google.com/store/apps/details?id=com.yakipurin.tetsugaku" aria-label="Google Playで手に入れよう"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/ja_badge_web_generic.png" alt="Google Play で手に入れよう" onerror="this.parentNode.classList.add('nb-fb')"><span class="fb"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z" fill="currentColor"/></svg>Google Play</span></a>
+<div class="stores">
+<a class="st st-i" href="https://apps.apple.com/jp/app/id6830062375" aria-label="哲学者の部屋をApp Storeで見る"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="2.5" y="0.8" width="5" height="8.4" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.1"/><rect x="4.2" y="7.3" width="1.6" height="0.8" rx=".4" fill="currentColor"/></svg><span>App Store</span></a>
+<a class="st st-a" href="https://play.google.com/store/apps/details?id=com.yakipurin.tetsugaku" aria-label="哲学者の部屋をGoogle Playで見る"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z" fill="currentColor"/></svg><span>Google Play</span></a>
 </div>
 <p class="note">AIの答えは、まちがえることもあります。</p>
 </section>
