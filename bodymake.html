@@ -180,16 +180,16 @@ h2::after{content:"";display:block;width:52px;height:6px;margin:10px auto 0;back
 .band .eyebrow{color:var(--acc-d)}
 .deco i{opacity:.95}
 /* にくきゅう ころころ */
-.roll{position:relative;height:66px;margin:6px -6px 0;overflow:hidden;border-bottom:2px dotted rgba(240,80,142,.25)}
+.roll{position:relative;contain:layout paint;height:66px;margin:6px -6px 0;overflow:hidden;border-bottom:2px dotted rgba(240,80,142,.25)}
 .roll i{position:absolute;left:0;bottom:4px;width:var(--sz);height:var(--sz);color:var(--c);transform:translateX(-60px);animation:rollx 9s linear infinite;animation-delay:var(--w);will-change:transform}
 .roll b{display:block;width:100%;height:100%;animation:hop .9s ease-in-out infinite;animation-delay:var(--w);will-change:transform}
-.roll u{display:block;width:100%;height:100%;transform:rotate(-12deg)}
+.roll u{display:block;width:100%;height:100%;animation:spin 1.9s linear infinite;will-change:transform;filter:drop-shadow(0 3px 3px var(--shc,rgba(240,80,142,.25)))}
 .roll svg{display:block;width:100%;height:100%}
 @keyframes rollx{from{transform:translateX(-60px)}to{transform:translateX(min(620px,108vw))}}
 @keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
 /* ラメ */
-.lm{position:absolute;z-index:2;width:var(--s,4px);height:var(--s,4px);border-radius:50%;pointer-events:none;background:var(--c,#fff);box-shadow:0 0 6px 1px var(--c,#fff);animation:tw var(--d,1.8s) ease-in-out infinite;animation-delay:var(--w,0s)}
-@media (prefers-reduced-motion:reduce){.roll i,.roll b,.roll u,.lm{animation:none}.roll i{left:auto}.roll i:nth-child(1){left:20%}.roll i:nth-child(2){left:48%}.roll i:nth-child(3){left:74%}}
+.lm{position:absolute;z-index:2;width:var(--s,4px);height:var(--s,4px);border-radius:50%;pointer-events:none;background:radial-gradient(circle,var(--c,#fff) 0 45%,transparent 70%);animation:tw var(--d,1.8s) ease-in-out infinite;animation-delay:var(--w,0s)}
+@media (prefers-reduced-motion:reduce){.roll u,.roll i,.roll b,.roll u,.lm{animation:none}.roll i{left:auto}.roll i:nth-child(1){left:20%}.roll i:nth-child(2){left:48%}.roll i:nth-child(3){left:74%}}
 /* かわいいローディング（画像・動画が出るまで） */
 .shot,.mvin{position:relative}
 .ld{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:linear-gradient(110deg,#FFF1F7 30%,#FFE1EE 45%,#F3EBFF 60%,#FFF1F7 75%) 0 0/250% 100%;animation:shim 1.6s linear infinite;transition:opacity .35s ease}
@@ -201,7 +201,8 @@ h2::after{content:"";display:block;width:52px;height:6px;margin:10px auto 0;back
 .ldt{font-size:12px;font-weight:800;color:var(--sub);letter-spacing:.12em}
 .ldt::after{content:"";animation:dots 1.2s steps(4) infinite}
 .shot img,.mvin video{opacity:0;transition:opacity .35s ease}
-.ok .ld{opacity:0;pointer-events:none}
+.ok .ld{opacity:0;pointer-events:none;visibility:hidden;animation:none;transition:opacity .35s ease,visibility 0s linear .35s}
+.ok .ld *,.ok .ld *::after{animation:none!important}
 .ok img,.ok video{opacity:1}
 @keyframes shim{to{background-position:-250% 0}}
 @keyframes pawhop{0%,100%{transform:translateY(0) rotate(-8deg)}40%{transform:translateY(-10px) rotate(8deg)}}
@@ -252,6 +253,8 @@ html.lock,html.lock body{overflow:hidden!important;height:100%;overscroll-behavi
 .shot:has(video.fv){aspect-ratio:720/768}
 .shot video.fv{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease}
 .ok video.fv{opacity:1}
+/* 画面の外の飾りは動きを止める（軽くするため） */
+.zz,.zz *,.zz *::before,.zz *::after{animation-play-state:paused!important}
 /* 動き（transform と opacity だけ使うので、なめらかに動く） */
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes bop{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-8deg)}}
@@ -406,7 +409,10 @@ var v=document.getElementById('demo');if(v){var box=v.parentNode;if(v.readyState
 (function(){var C=['#FFFFFF','#FFD36B','#FFB3D2','#D9C2FF','#FF8FB8'];
 function sprinkle(el,n,seed){if(!el)return;if(getComputedStyle(el).position==='static')el.style.position='relative';var r=seed;function rnd(){r=(r*9301+49297)%233280;return r/233280}
 for(var i=0;i<n;i++){var e=document.createElement('span');e.className='lm';e.setAttribute('aria-hidden','true');e.style.cssText='left:'+(rnd()*100).toFixed(1)+'%;top:'+(rnd()*100).toFixed(1)+'%;--s:'+(2+rnd()*3.5).toFixed(1)+'px;--c:'+C[i%C.length]+';--d:'+(1.4+rnd()*1.6).toFixed(2)+'s;--w:-'+(rnd()*2).toFixed(2)+'s';el.appendChild(e)}}
-sprinkle(document.querySelector('.roll'),14,11);sprinkle(document.querySelector('.cta'),14,23);sprinkle(document.querySelector('.foot'),8,31)})();
+sprinkle(document.querySelector('.roll'),8,11);sprinkle(document.querySelector('.cta'),8,23);sprinkle(document.querySelector('.foot'),4,31)})();
+/* 見えていない場所の飾りアニメを止める */
+(function(){if(!('IntersectionObserver'in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('zz',!e.isIntersecting)})},{rootMargin:'120px 0px'});
+document.querySelectorAll('.hero,.sec,.roll,.cta,.foot').forEach(function(el){io.observe(el)})})();
 /* 小さなキラキラを置く（位置は決め打ち） */
 (function(){var C=['#FF8FB8','#FFC94D','#B9A2F5','#FF6FA0','#FFD1E3'];
 function star(c){return '<svg viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0Z" fill="'+c+'"/></svg>'}
