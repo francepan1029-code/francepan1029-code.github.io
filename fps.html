@@ -328,6 +328,23 @@ h2 .tc{display:inline-block;width:.55em;height:1em;margin-left:4px;vertical-alig
 .rsel{margin:0;font-size:12px;color:var(--cy)}
 .rmsg{min-height:1.5em;margin:8px 0 0;font-size:12px;color:var(--lm)}
 .edb{position:fixed;z-index:70;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 14px);height:40px;padding:0 14px;border:2px solid var(--pk);border-radius:4px;background:rgba(7,7,12,.9);color:var(--pk);font-size:14px;cursor:pointer}
+
+/* 仕上げ：すすみぐあいバー・撃破カウンター・リザルト */
+.prog{position:fixed;left:0;right:0;top:0;z-index:66;height:3px;pointer-events:none;background:rgba(255,255,255,.06)}
+.pg{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--pk))}
+.pc{position:absolute;top:3px;left:0;width:18px;height:13px;transform:translateY(calc(var(--t0,0)*-4px))}
+.kc{position:fixed;z-index:70;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 14px);display:flex;align-items:center;gap:6px;height:36px;padding:0 12px 0 8px;border:2px solid var(--lm);border-radius:4px;background:rgba(7,7,12,.9);color:var(--lm);font-size:13px;opacity:0;transform:translateY(12px);transition:opacity .3s,transform .3s;pointer-events:none}
+.kc.on{opacity:1;transform:none}
+.kc b{font-weight:400;font-size:18px;color:#fff;min-width:1.2em;text-align:right}
+.kc .kcp{width:20px;height:15px}
+.kc.bump b{animation:kb .35s cubic-bezier(.3,1.7,.5,1)}
+@keyframes kb{0%{transform:scale(1.8);color:var(--lm)}100%{transform:none}}
+.res{margin:10px auto 16px;padding:10px 12px;max-width:300px;border-radius:4px;background:#08080F;box-shadow:inset 0 0 0 2px rgba(182,255,59,.45)}
+.rs1{display:flex;align-items:baseline;justify-content:center;gap:6px;color:var(--lm);font-size:14px}
+.rs1 b{font-size:34px;font-weight:400;color:#fff;line-height:1}
+.rs2{margin:4px 0 0;font-size:14px;color:#DADBF2}
+.rs2 em{font-style:normal;color:var(--c,#fff)}
+.res.up .rs1 b{animation:kb .4s cubic-bezier(.3,1.7,.5,1)}
 </style>
 </head>
 <body>
@@ -338,6 +355,8 @@ h2 .tc{display:inline-block;width:.55em;height:1em;margin-left:4px;vertical-alig
 <p class="t dot" id="askt">音、出してもいい？</p><p class="s">BGMと、撃ったときの音が鳴るよ。<span class="nb">右上でいつでも切りかえOK</span></p>
 <div class="menu"><button type="button" class="mi" id="asky"><span class="cur"></span>はい</button><button type="button" class="mi" id="askn"><span class="cur"></span>いいえ</button></div>
 </div></div>
+<div class="prog" aria-hidden="true"><span class="pg" id="pg"></span><span class="pc" id="pc"></span></div>
+<div class="kc dot" id="kc" aria-live="polite"><span class="kcp" data-px="cat" data-c="#B6FF3B"></span><span>撃破</span><b id="kcN">0</b></div>
 <button class="snd" id="snd" type="button" aria-pressed="false" aria-label="音を出す"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h3.5L12 5v14l-4.5-4H4z" fill="currentColor"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="bh" data-px="heart" data-c="#FF2E93"></span><span id="sndt">OFF</span></button>
 <div class="red" id="red" hidden role="dialog" aria-label="リズムエディタ">
 <div class="rh"><b class="dot">リズムエディタ</b><button type="button" class="rx" id="rClose" aria-label="とじる"><i></i><i></i></button></div>
@@ -416,6 +435,7 @@ h2 .tc{display:inline-block;width:.55em;height:1em;margin-left:4px;vertical-alig
 
 <section class="cta" aria-labelledby="t4"><span class="walk" aria-hidden="true"><span class="wk"></span></span>
 <h2 id="t4">試合前の<span class="nb">ウォームアップに</span></h2>
+<div class="res" id="res"><div class="rs1"><span class="dot">撃破</span><b class="dot" id="resN">0</b><span class="dot">匹</span></div><p class="rs2 dot" id="resR">背景の猫を撃ってみてね</p></div>
 <div class="stores">
 <a class="st st-a" href="https://play.google.com/store/apps/details?id=com.yakipurin.fpsreflex" aria-label="FPS適性テストをGoogle Playで見る"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z" fill="currentColor"/></svg><span>Google Play</span></a>
 <span class="st st-off" aria-label="App Storeはじゅんび中"><span>App Store</span><small>じゅんび中</small></span>
@@ -519,7 +539,7 @@ for(var i=0;i<3;i++){mk();F[i].x=Math.random()*innerWidth}
 var last=0;function loop(ts){if(!document.hidden){if(ts-last>420){last=ts;F.forEach(function(o){o.f++;o.el.innerHTML=fpsPx('cat',o.c,o.f)})}
  F.forEach(function(o){o.x+=o.v*o.dir;o.t+=.02;o.el.style.transform='translate('+o.x+'px,'+(o.y+Math.sin(o.t)*10)+'px)';if(o.x>innerWidth+50||o.x<-60){o.dead=1;o.el.remove()}});F=F.filter(function(o){return !o.dead});while(F.length<3)mk()}
  requestAnimationFrame(loop)}requestAnimationFrame(loop);
-window.fpsHitSprite=function(x,y){for(var i=0;i<F.length;i++){var o=F[i],cx=o.x+15,cy=o.y+Math.sin(o.t)*10+11;if(Math.abs(x-cx)<26&&Math.abs(y-cy)<24){o.dead=1;F.splice(i,1);var el=o.el;el.style.transform='none';el.style.left=o.x+'px';el.style.top=(cy-11)+'px';el.classList.add('pop');setTimeout(function(){el.remove()},360);pts+=100;var s=document.createElement('span');s.className='score';var tate=x>innerWidth-80;s.textContent=tate?'にゃぁ︙':'にゃぁ…';if(tate){s.classList.add('tate');s.style.left=Math.min(x,innerWidth-26)+'px';s.style.top=(y-50)+'px'}else{s.style.left=x+'px';s.style.top=(y-20)+'px'}document.body.appendChild(s);setTimeout(function(){s.remove()},720);if(window.fpsMeow)fpsMeow();return true}}return false}})();
+window.fpsHitSprite=function(x,y){for(var i=0;i<F.length;i++){var o=F[i],cx=o.x+15,cy=o.y+Math.sin(o.t)*10+11;if(Math.abs(x-cx)<26&&Math.abs(y-cy)<24){o.dead=1;F.splice(i,1);var el=o.el;el.style.transform='none';el.style.left=o.x+'px';el.style.top=(cy-11)+'px';el.classList.add('pop');setTimeout(function(){el.remove()},360);pts+=100;if(window.fpsKill)fpsKill();var s=document.createElement('span');s.className='score';var tate=x>innerWidth-80;s.textContent=tate?'にゃぁ︙':'にゃぁ…';if(tate){s.classList.add('tate');s.style.left=Math.min(x,innerWidth-26)+'px';s.style.top=(y-50)+'px'}else{s.style.left=x+'px';s.style.top=(y-20)+'px'}document.body.appendChild(s);setTimeout(function(){s.remove()},720);if(window.fpsMeow)fpsMeow();return true}}return false}})();
 
 /* バイタル：音楽に合わせて心拍が上がる */
 (function(){var cv=document.getElementById('ecg'),bp=document.getElementById('bpm'),tg=document.getElementById('vtag');if(!cv)return;var g=cv.getContext('2d'),W=0,H=0,dpr=Math.min(2,window.devicePixelRatio||1),x=0,lastY=0,q=[],bt=0,bpm=72,avg=0,slow=.3,lastBeat=0,simNext=0,data=null,root=document.documentElement,vis=true;
@@ -603,6 +623,15 @@ document.getElementById('rSave').onclick=function(){apply();try{localStorage.set
 document.getElementById('rCopy').onclick=function(){var c=fpsREnc(cur());function ok(){msg('コピーしました。チャットに貼ってね')}function box(){var m=document.getElementById('rMsg');m.innerHTML='下のコードを長押しでコピーしてね<textarea readonly style="display:block;width:100%;height:90px;margin-top:6px;user-select:text;-webkit-user-select:text;background:#11111B;color:#fff;border:1px solid #333;border-radius:6px;font-size:11px"></textarea>';var ta=m.querySelector('textarea');ta.value=c;ta.focus();ta.select()}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(c).then(function(){ok();},box);else box()};
 document.getElementById('rReset').onclick=function(){var d=fpsRDef();R={o:d.o};T=d.t.map(function(x){return x.split('').map(Number)});S=T[TR];apply();ofs();try{localStorage.removeItem('fpsRhythm')}catch(e){}msg('初期にもどしました')};
 })();
+
+/* 仕上げ：すすみぐあい・撃破数・リザルト */
+(function(){var pg=document.getElementById('pg'),pc=document.getElementById('pc'),kc=document.getElementById('kc'),kn=document.getElementById('kcN'),rn=document.getElementById('resN'),rr=document.getElementById('resR'),res=document.getElementById('res'),n=0,tk=0;
+pc.innerHTML=fpsPx('cat','#FF2E93',0);var f=0;setInterval(function(){f++;pc.innerHTML=fpsPx('cat','#FF2E93',f)},300);
+function sc(){var h=document.documentElement.scrollHeight-innerHeight,r=h>0?Math.min(1,scrollY/h):0;pg.style.width=(r*100)+'%';pc.style.left='calc('+r.toFixed(4)+' * (100% - 18px))'}
+addEventListener('scroll',sc,{passive:true});addEventListener('resize',sc);sc();
+var RK=[[30,'プロ級','#FF2E93'],[20,'ダイヤ','#19E3FF'],[10,'ゴールド','#FFC233'],[5,'シルバー','#C8CAE0'],[1,'ブロンズ','#E08A5C']];
+window.fpsKill=function(){n++;kn.textContent=n;kc.classList.add('on');kc.classList.remove('bump');void kc.offsetWidth;kc.classList.add('bump');clearTimeout(tk);tk=setTimeout(function(){kc.classList.remove('on')},2600);
+ rn.textContent=n;var k=RK.find(function(x){return n>=x[0]});rr.innerHTML=k?'ランク <em style="--c:'+k[2]+'">'+k[1]+'</em>'+(n>=30?'（ﾟ∀ﾟ）ｷﾀ!!':''):'背景の猫を撃ってみてね';res.classList.remove('up');void res.offsetWidth;res.classList.add('up')}})();
 /* コピー・右クリック・選択を止める */
 (function(){function no(e){if(e.target&&e.target.closest&&e.target.closest('#red'))return;e.preventDefault()}['copy','cut','contextmenu','selectstart','dragstart'].forEach(function(t){document.addEventListener(t,no)})})();
 </script>
