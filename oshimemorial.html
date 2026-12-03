@@ -104,8 +104,8 @@ h2 em{font-style:normal;color:var(--c,var(--pk));background:linear-gradient(tran
 .fc .no svg{width:12px;height:12px;fill:#fff}
 .fc h3{margin:6px 0 4px;font-size:clamp(17px,5vw,20px);line-height:1.35;color:var(--c)}
 .fc p{margin:0;font-size:13px;line-height:1.7}
-.ph{position:relative;padding:5px;border-radius:22px;background:#fff;box-shadow:0 0 0 3px var(--c),0 10px 18px rgba(120,50,110,.18);transform:rotate(var(--pr,2deg));will-change:transform}
-.ph video{display:block;width:100%;aspect-ratio:540/1168;border-radius:17px;background:#fff;object-fit:cover}
+.ph{position:relative;padding:5px;border-radius:22px;background:#fff;box-shadow:0 0 0 3px var(--c),0 10px 18px rgba(120,50,110,.18);transform:rotate(var(--pr,2deg))}
+.ph video,.ph img.cv{display:block;width:100%;aspect-ratio:540/1168;border-radius:17px;background:#fff;object-fit:cover}
 .ph .stc{position:absolute;right:-8px;top:-10px;width:30px;height:30px;color:var(--ye);animation:tw2 2s ease-in-out infinite}
 .ph .stc svg{width:100%;height:100%;stroke:#fff;stroke-width:1.2px;paint-order:stroke}
 @keyframes tw2{50%{transform:scale(1.25) rotate(20deg)}}
@@ -186,7 +186,7 @@ html.enter .wrap{animation:fin .5s ease both}
 /* ===== ストア画像と同じ、色あざやかでキラキラの見た目 ===== */
 .page{background:linear-gradient(180deg,#FFBEDD 0,#FFD3EA 900px,#E6D6FF 2200px,#D3E3FF 3400px,#FFD3EA 100%);background-color:#FFD3EA}
 .page::before{background:radial-gradient(circle,rgba(255,255,255,.65) 2.6px,transparent 3.4px) 0 0/26px 26px;-webkit-mask:none}
-.rays{position:absolute;left:50%;top:330px;width:1400px;height:1400px;margin:-700px 0 0 -700px;pointer-events:none;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.3) 0 6deg,transparent 6deg 15deg);-webkit-mask:radial-gradient(circle,#000 0,#000 18%,transparent 50%);mask:radial-gradient(circle,#000 0,#000 18%,transparent 50%)}
+.rays{position:absolute;left:50%;top:330px;width:1400px;height:1400px;margin:-700px 0 0 -700px;pointer-events:none;border-radius:50%;background:url(oshi-rays.webp) center/100% 100% no-repeat}
 .rays.r2{top:auto;bottom:-300px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .tw{color:#fff}.tw svg{filter:drop-shadow(0 0 5px rgba(255,255,255,.95)) drop-shadow(0 0 9px rgba(255,240,120,.8))}
@@ -312,12 +312,12 @@ h2 em{color:#FFF06A;background:none}
 
 <article class="fc" style="--c:var(--mt)"><div class="row">
 <div><span class="no pop"><svg viewBox="0 0 24 24"><use href="#kr"/></svg>お金</span><h3 class="pop">使ったお金は<br>トレカで記録</h3><p>1枚ずつバインダーにしまえる。予算ののこりもすぐわかる。</p><div class="chips"><span>トレカ</span><span>予算</span></div></div>
-<div class="ph" style="--pr:3deg"><video class="cv" src="oshi-money.mp4" poster="oshi-money.jpg" muted loop playsinline preload="none" aria-label="お金の画面の動画"></video><span class="stc"><svg><use href="#kr"/></svg></span></div>
+<div class="ph" style="--pr:3deg"><img class="cv" src="oshi-money.jpg" alt="お金の画面" loading="lazy"><span class="stc"><svg><use href="#kr"/></svg></span></div>
 </div></article>
 
 <article class="fc rev" style="--c:var(--lv)"><div class="row">
 <div><span class="no pop"><svg viewBox="0 0 24 24"><use href="#ht"/></svg>グッズ</span><h3 class="pop">缶バッジで<br>痛バッグづくり</h3><p>写真から缶バッジを作って留めよう。アクスタ・アクキーもまとめて記録。</p><div class="chips"><span>缶バッジ</span><span>アクスタ</span><span>アクキー</span></div></div>
-<div class="ph" style="--pr:-3deg"><video class="cv" src="oshi-goods.mp4" poster="oshi-goods.jpg" muted loop playsinline preload="none" aria-label="グッズの痛バッグの動画"></video><span class="stc"><svg><use href="#kr"/></svg></span></div>
+<div class="ph" style="--pr:-3deg"><img class="cv" src="oshi-goods.jpg" alt="グッズの痛バッグの画面" loading="lazy"><span class="stc"><svg><use href="#kr"/></svg></span></div>
 </div></article>
 
 <article class="fc" style="--c:var(--bl)"><div class="row">
@@ -367,7 +367,7 @@ h2 em{color:#FFF06A;background:none}
 <script>
 /* キラキラ（またたく）と、ふわふわ上がるハート */
 (function(){var pg=document.getElementById('page'),H=pg.scrollHeight,h='',seed=11;function r(){seed=(seed*9301+49297)%233280;return seed/233280}
-var n=Math.round(H/70);for(var i=0;i<n;i++){var s=8+r()*12;h+='<span class="tw" style="left:'+(r()*100)+'%;top:'+(r()*H)+'px;width:'+s+'px;height:'+s+'px;--d:'+(1.8+r()*2.4).toFixed(1)+'s;--dl:'+(r()*3).toFixed(1)+'s"><svg><use href="#kr"/></svg></span>'}
+var n=Math.round(H/140);for(var i=0;i<n;i++){var s=8+r()*12;h+='<span class="tw" style="left:'+(r()*100)+'%;top:'+(r()*H)+'px;width:'+s+'px;height:'+s+'px;--d:'+(1.8+r()*2.4).toFixed(1)+'s;--dl:'+(r()*3).toFixed(1)+'s"><svg><use href="#kr"/></svg></span>'}
 var C=['#FFB3D2','#C9B3FF','#99CCFF','#FFD84D'];for(var j=0;j<8;j++){var s2=10+r()*10;h+='<span class="rise" style="left:'+(r()*100)+'%;width:'+s2+'px;height:'+s2+'px;color:'+C[j%4]+';--d:'+(10+r()*8).toFixed(1)+'s;--dl:'+(r()*10).toFixed(1)+'s;--dx:'+(r()*60-30).toFixed(0)+'px;position:fixed"><svg><use href="#ht"/></svg></span>'}
 var d=document.createElement('div');d.setAttribute('aria-hidden','true');d.innerHTML=h;pg.insertBefore(d,pg.firstChild)})();
 /* 音楽（曲のファイルがあるときだけボタンと確認を出す） */
