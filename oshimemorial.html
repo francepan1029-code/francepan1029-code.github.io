@@ -260,6 +260,12 @@ h2 em{color:#FFF06A;background:none}
 .sec h2 em{color:inherit}
 .sec h2 .cc{display:inline-block;font-style:normal;color:#fff;-webkit-text-stroke:6px var(--cc);paint-order:stroke fill;filter:drop-shadow(0 3px 0 var(--cc));transform:rotate(var(--r));animation:ccj 3.2s ease-in-out infinite;animation-delay:calc(var(--i)*.07s)}
 @keyframes ccj{0%,70%,100%{transform:rotate(var(--r))}78%{transform:translateY(-6px) rotate(calc(var(--r)*-1))}86%{transform:rotate(var(--r))}}
+
+/* マスキングテープ：背景のピンクにうもれない色に */
+.chk::after{background:repeating-linear-gradient(45deg,rgba(150,205,255,.92) 0 5px,rgba(255,255,255,.92) 5px 10px)}
+.chk.c2::after,.chk:nth-child(2)::after{background:repeating-linear-gradient(45deg,rgba(255,226,120,.95) 0 5px,rgba(255,255,255,.92) 5px 10px)}
+.chk.c1::after{background:repeating-linear-gradient(45deg,rgba(150,205,255,.92) 0 5px,rgba(255,255,255,.92) 5px 10px)}
+.ph video{transform:translateZ(0)}
 </style>
 </head>
 <body>
