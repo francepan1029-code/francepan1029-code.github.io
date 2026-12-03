@@ -350,6 +350,8 @@ h2 .tc{display:inline-block;width:.55em;height:1em;margin-left:4px;vertical-alig
 .rs2{margin:4px 0 0;font-size:14px;color:#DADBF2}
 .rs2 em{font-style:normal;color:var(--c,#fff)}
 .res.up .rs1 b{animation:kb .4s cubic-bezier(.3,1.7,.5,1)}
+.foe.warp>svg{animation:warp .45s steps(5) both}
+@keyframes warp{0%{transform:scale(0);opacity:0}60%{transform:scale(1.4);opacity:1}100%{transform:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -539,12 +541,12 @@ document.querySelectorAll('.play').forEach(function(pl){var ni=pl.querySelector(
  if('IntersectionObserver'in window)new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!tm)tick()}else{clearTimeout(tm);tm=null}})}).observe(pl)})})();
 /* 背景：ドットの敵が飛ぶ（タップで撃てる） */
 (function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;var box=document.createElement('div');box.className='foes';box.setAttribute('aria-hidden','true');document.body.appendChild(box);var C=['#FF2E93','#19E3FF','#B6FF3B','#9B5CFF'],F=[],pts=0;
-function mk(){var el=document.createElement('span');el.className='foe';var c=C[Math.floor(Math.random()*4)],o={el:el,c:c,x:-40,y:80+Math.random()*(innerHeight-160),v:.25+Math.random()*.35,f:0,t:Math.random()*6,dir:Math.random()<.5?1:-1};if(o.dir<0)o.x=innerWidth+10;el.innerHTML=fpsPx('cat',c,0);el.style.transform='translate('+o.x+'px,'+o.y+'px)';box.appendChild(el);F.push(o)}
+var pend=0;function mk(inside){var el=document.createElement('span');el.className='foe'+(inside?' warp':'');var c=C[Math.floor(Math.random()*4)],o={el:el,c:c,x:-40,y:80+Math.random()*(innerHeight-160),v:.25+Math.random()*.35,f:0,t:Math.random()*6,dir:Math.random()<.5?1:-1};if(o.dir<0)o.x=innerWidth+10;if(inside)o.x=20+Math.random()*Math.max(10,innerWidth-70);el.innerHTML=fpsPx('cat',c,0);el.style.transform='translate('+o.x+'px,'+o.y+'px)';box.appendChild(el);F.push(o)}
 for(var i=0;i<3;i++){mk();F[i].x=Math.random()*innerWidth}
 var last=0;function loop(ts){if(!document.hidden){if(ts-last>420){last=ts;F.forEach(function(o){o.f++;o.el.innerHTML=fpsPx('cat',o.c,o.f)})}
- F.forEach(function(o){o.x+=o.v*o.dir;o.t+=.02;o.el.style.transform='translate('+o.x+'px,'+(o.y+Math.sin(o.t)*10)+'px)';if(o.x>innerWidth+50||o.x<-60){o.dead=1;o.el.remove()}});F=F.filter(function(o){return !o.dead});while(F.length<3)mk()}
+ F.forEach(function(o){o.x+=o.v*o.dir;o.t+=.02;o.el.style.transform='translate('+o.x+'px,'+(o.y+Math.sin(o.t)*10)+'px)';if(o.x>innerWidth+50||o.x<-60){o.dead=1;o.el.remove()}});F=F.filter(function(o){return !o.dead});while(F.length+pend<3)mk()}
  requestAnimationFrame(loop)}requestAnimationFrame(loop);
-window.fpsHitSprite=function(x,y){for(var i=0;i<F.length;i++){var o=F[i],cx=o.x+15,cy=o.y+Math.sin(o.t)*10+11;if(Math.abs(x-cx)<26&&Math.abs(y-cy)<24){o.dead=1;F.splice(i,1);var el=o.el;el.style.transform='none';el.style.left=o.x+'px';el.style.top=(cy-11)+'px';el.classList.add('pop');setTimeout(function(){el.remove()},360);pts+=100;if(window.fpsKill)fpsKill();var s=document.createElement('span');s.className='score';var tate=x>innerWidth-80;s.textContent=tate?'にゃぁ︙':'にゃぁ…';if(tate){s.classList.add('tate');s.style.left=Math.min(x,innerWidth-26)+'px';s.style.top=(y-50)+'px'}else{s.style.left=x+'px';s.style.top=(y-20)+'px'}document.body.appendChild(s);setTimeout(function(){s.remove()},720);if(window.fpsMeow)fpsMeow();return true}}return false}})();
+window.fpsHitSprite=function(x,y){for(var i=0;i<F.length;i++){var o=F[i],cx=o.x+15,cy=o.y+Math.sin(o.t)*10+11;if(Math.abs(x-cx)<26&&Math.abs(y-cy)<24){o.dead=1;F.splice(i,1);pend++;setTimeout(function(){pend--;mk(true)},700+Math.random()*700);var el=o.el;el.style.transform='none';el.style.left=o.x+'px';el.style.top=(cy-11)+'px';el.classList.add('pop');setTimeout(function(){el.remove()},360);pts+=100;if(window.fpsKill)fpsKill();var s=document.createElement('span');s.className='score';var tate=x>innerWidth-80;s.textContent=tate?'にゃぁ︙':'にゃぁ…';if(tate){s.classList.add('tate');s.style.left=Math.min(x,innerWidth-26)+'px';s.style.top=(y-50)+'px'}else{s.style.left=x+'px';s.style.top=(y-20)+'px'}document.body.appendChild(s);setTimeout(function(){s.remove()},720);if(window.fpsMeow)fpsMeow();return true}}return false}})();
 
 /* バイタル：音楽に合わせて心拍が上がる */
 (function(){var cv=document.getElementById('ecg'),bp=document.getElementById('bpm'),tg=document.getElementById('vtag');if(!cv)return;var g=cv.getContext('2d'),W=0,H=0,dpr=Math.min(2,window.devicePixelRatio||1),x=0,lastY=0,q=[],bt=0,bpm=72,avg=0,slow=.3,lastBeat=0,simNext=0,data=null,root=document.documentElement,vis=true;
