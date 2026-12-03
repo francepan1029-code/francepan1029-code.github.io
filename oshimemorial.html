@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja" class="lock">
+<html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -11,15 +11,14 @@
 <meta property="og:title" content="推しメモリアル！- 推し活の記録と記念日">
 <meta property="og:description" content="出会って何日・誕生日・予定・お金・グッズ・推しの曲。推しとの毎日を、ぜんぶ記念日に。">
 <meta property="og:url" content="https://francepan1029-code.github.io/oshimemorial.html">
-<meta property="og:image" content="https://francepan1029-code.github.io/oshi-ogp.jpg?v=3">
-<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image" content="https://francepan1029-code.github.io/oshi-ogp.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="推しメモリアル！ - 推し活の記録と記念日">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="推しメモリアル！- 推し活の記録と記念日">
 <meta name="twitter:description" content="出会って何日・誕生日・予定・お金・グッズ・推しの曲。推しとの毎日を、ぜんぶ記念日に。">
-<meta name="twitter:image" content="https://francepan1029-code.github.io/oshi-ogp.jpg?v=3">
+<meta name="twitter:image" content="https://francepan1029-code.github.io/oshi-ogp.png">
 <link rel="icon" href="oshi-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hachi+Maru+Pop&amp;family=Mochiy+Pop+One&amp;family=Zen+Maru+Gothic:wght@500;700;900&amp;display=swap">
@@ -105,10 +104,10 @@ h2 em{font-style:normal;color:var(--c,var(--pk));background:linear-gradient(tran
 .fc .no svg{width:12px;height:12px;fill:#fff}
 .fc h3{margin:6px 0 4px;font-size:clamp(17px,5vw,20px);line-height:1.35;color:var(--c)}
 .fc p{margin:0;font-size:13px;line-height:1.7}
-.ph{position:relative;padding:5px;border-radius:22px;background:#fff;box-shadow:0 0 0 3px var(--c),0 10px 18px rgba(120,50,110,.18)}
-.ph video,.ph img.cv{display:block;width:100%;aspect-ratio:540/1168;border-radius:17px;background:#fff;object-fit:cover}
+.ph{position:relative;padding:5px;border-radius:22px;background:#fff;box-shadow:0 0 0 3px var(--c),0 10px 18px rgba(120,50,110,.18);transform:rotate(var(--pr,2deg))}
+.ph video{display:block;width:100%;aspect-ratio:540/1168;border-radius:17px;background:#fff;object-fit:cover}
 .ph .stc{position:absolute;right:-8px;top:-10px;width:30px;height:30px;color:var(--ye);animation:tw2 2s ease-in-out infinite}
-.ph .stc svg{width:100%;height:100%;stroke:#fff;stroke-width:1.2px;paint-order:stroke}
+.ph .stc svg{width:100%;height:100%;filter:drop-shadow(0 0 2px #fff)}
 @keyframes tw2{50%{transform:scale(1.25) rotate(20deg)}}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .chips span{padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);font-size:11px}
@@ -187,7 +186,7 @@ html.enter .wrap{animation:fin .5s ease both}
 /* ===== ストア画像と同じ、色あざやかでキラキラの見た目 ===== */
 .page{background:linear-gradient(180deg,#FFBEDD 0,#FFD3EA 900px,#E6D6FF 2200px,#D3E3FF 3400px,#FFD3EA 100%);background-color:#FFD3EA}
 .page::before{background:radial-gradient(circle,rgba(255,255,255,.65) 2.6px,transparent 3.4px) 0 0/26px 26px;-webkit-mask:none}
-.rays{position:absolute;left:50%;top:330px;width:1400px;height:1400px;margin:-700px 0 0 -700px;pointer-events:none;border-radius:50%;background:url(oshi-rays.webp) center/100% 100% no-repeat}
+.rays{position:absolute;left:50%;top:330px;width:1400px;height:1400px;margin:-700px 0 0 -700px;pointer-events:none;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.3) 0 6deg,transparent 6deg 15deg);-webkit-mask:radial-gradient(circle,#000 0,#000 18%,transparent 50%);mask:radial-gradient(circle,#000 0,#000 18%,transparent 50%)}
 .rays.r2{top:auto;bottom:-300px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .tw{color:#fff}.tw svg{filter:drop-shadow(0 0 5px rgba(255,255,255,.95)) drop-shadow(0 0 9px rgba(255,240,120,.8))}
@@ -208,7 +207,7 @@ h2{color:#fff;-webkit-text-stroke:5px var(--k,#E0367F);paint-order:stroke fill;t
 h2 em{color:#FFF06A;background:none}
 #t1{--k:#E0367F}#t2{--k:#C2367F}#t3{--k:#6F35D6}
 .fc{background:#fff;box-shadow:0 8px 0 rgba(0,0,0,.08),0 14px 28px rgba(80,20,80,.18)}
-
+.fc:nth-of-type(odd){rotate:-1deg}.fc:nth-of-type(even){rotate:1deg}
 .note,.cp{color:#8A5A8E}
 .multi-note{display:block;padding:10px 14px;border-radius:18px;background:#fff;box-shadow:0 4px 0 rgba(0,0,0,.1)}
 .more{padding:14px 10px;border-radius:22px;background:#fff;box-shadow:0 8px 0 rgba(0,0,0,.08)}
@@ -260,12 +259,6 @@ h2 em{color:#FFF06A;background:none}
 .sec h2 em{color:inherit}
 .sec h2 .cc{display:inline-block;font-style:normal;color:#fff;-webkit-text-stroke:6px var(--cc);paint-order:stroke fill;filter:drop-shadow(0 3px 0 var(--cc));transform:rotate(var(--r));animation:ccj 3.2s ease-in-out infinite;animation-delay:calc(var(--i)*.07s)}
 @keyframes ccj{0%,70%,100%{transform:rotate(var(--r))}78%{transform:translateY(-6px) rotate(calc(var(--r)*-1))}86%{transform:rotate(var(--r))}}
-
-/* マスキングテープ：背景のピンクにうもれない色に */
-.chk::after{background:repeating-linear-gradient(45deg,rgba(150,205,255,.92) 0 5px,rgba(255,255,255,.92) 5px 10px)}
-.chk.c2::after,.chk:nth-child(2)::after{background:repeating-linear-gradient(45deg,rgba(255,226,120,.95) 0 5px,rgba(255,255,255,.92) 5px 10px)}
-.chk.c1::after{background:repeating-linear-gradient(45deg,rgba(150,205,255,.92) 0 5px,rgba(255,255,255,.92) 5px 10px)}
-.ph video{transform:translateZ(0)}
 </style>
 </head>
 <body>
@@ -276,7 +269,7 @@ h2 em{color:#FFF06A;background:none}
 <symbol id="st" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1l2.9 7.2L22 9l-5.5 4.8L18.2 21 12 17.3 5.8 21l1.7-7.2L2 9l7.1-.8z"/></symbol>
 </defs></svg>
 
-<div class="ask show" id="ask" role="dialog" aria-modal="true" aria-labelledby="askt"><div class="rays" aria-hidden="true"></div><div aria-hidden="true"><span class="tw" style="left:10%;top:12%;width:18px;height:18px;--d:2.2s;--dl:0s"><svg><use href="#kr"/></svg></span><span class="tw" style="left:82%;top:8%;width:14px;height:14px;--d:2.8s;--dl:0.6s"><svg><use href="#kr"/></svg></span><span class="tw" style="left:88%;top:30%;width:20px;height:20px;--d:2.4s;--dl:1.1s"><svg><use href="#kr"/></svg></span><span class="tw" style="left:6%;top:40%;width:12px;height:12px;--d:3s;--dl:1.6s"><svg><use href="#kr"/></svg></span><span class="tw" style="left:14%;top:72%;width:20px;height:20px;--d:2.6s;--dl:0.4s"><svg><use href="#kr"/></svg></span><span class="tw" style="left:80%;top:78%;width:16px;height:16px;--d:2.2s;--dl:1.3s"><svg><use href="#kr"/></svg></span><span class="tw" style="left:48%;top:6%;width:12px;height:12px;--d:3.2s;--dl:2s"><svg><use href="#kr"/></svg></span><span class="tw" style="left:52%;top:90%;width:16px;height:16px;--d:2.6s;--dl:0.9s"><svg><use href="#kr"/></svg></span></div><div class="askc"><div class="askin"><div class="aicw" aria-hidden="true"><img class="aic" src="oshi-icon.png" alt="" width="60" height="60"><span class="eqb"><i></i><i></i><i></i><i></i><i></i></span></div><p class="t pop" id="askt">音楽がながれるよ♪</p><p class="s">右上のボタンで、<span class="nb">いつでも止められるよ</span></p><div class="askb"><button type="button" class="ab-n pop" id="askn">ながさない</button><button type="button" class="ab-y" id="asky">ながす♡</button></div></div></div></div></div>
+<div class="ask" id="ask" hidden role="dialog" aria-modal="true" aria-labelledby="askt"><div class="rays" aria-hidden="true"></div><div aria-hidden="true"><span class="tw" style="left:10%;top:12%;width:18px;height:18px;--d:2.2s;--dl:0s"><svg><use href="#kr"/></svg></span><span class="tw" style="left:82%;top:8%;width:14px;height:14px;--d:2.8s;--dl:0.6s"><svg><use href="#kr"/></svg></span><span class="tw" style="left:88%;top:30%;width:20px;height:20px;--d:2.4s;--dl:1.1s"><svg><use href="#kr"/></svg></span><span class="tw" style="left:6%;top:40%;width:12px;height:12px;--d:3s;--dl:1.6s"><svg><use href="#kr"/></svg></span><span class="tw" style="left:14%;top:72%;width:20px;height:20px;--d:2.6s;--dl:0.4s"><svg><use href="#kr"/></svg></span><span class="tw" style="left:80%;top:78%;width:16px;height:16px;--d:2.2s;--dl:1.3s"><svg><use href="#kr"/></svg></span><span class="tw" style="left:48%;top:6%;width:12px;height:12px;--d:3.2s;--dl:2s"><svg><use href="#kr"/></svg></span><span class="tw" style="left:52%;top:90%;width:16px;height:16px;--d:2.6s;--dl:0.9s"><svg><use href="#kr"/></svg></span></div><div class="askc"><div class="askin"><div class="aicw" aria-hidden="true"><img class="aic" src="oshi-icon.png" alt="" width="60" height="60"><span class="eqb"><i></i><i></i><i></i><i></i><i></i></span></div><p class="t pop" id="askt">音楽がながれるよ♪</p><p class="s">右上のボタンで、<span class="nb">いつでも止められるよ</span></p><div class="askb"><button type="button" class="ab-n pop" id="askn">ながさない</button><button type="button" class="ab-y" id="asky">ながす♡</button></div></div></div></div></div>
 <button class="snd" id="snd" type="button" aria-pressed="false" aria-label="音楽を流す" hidden><svg class="mu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h3.5L12 5v14l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="sndt">OFF</span></button>
 <audio id="bgm" src="oshi-bgm.mp3" loop preload="none"></audio>
 <div class="page" id="page"><div class="rays" aria-hidden="true"></div>
@@ -374,7 +367,7 @@ h2 em{color:#FFF06A;background:none}
 <script>
 /* キラキラ（またたく）と、ふわふわ上がるハート */
 (function(){var pg=document.getElementById('page'),H=pg.scrollHeight,h='',seed=11;function r(){seed=(seed*9301+49297)%233280;return seed/233280}
-var n=Math.round(H/140);for(var i=0;i<n;i++){var s=8+r()*12;h+='<span class="tw" style="left:'+(r()*100)+'%;top:'+(r()*H)+'px;width:'+s+'px;height:'+s+'px;--d:'+(1.8+r()*2.4).toFixed(1)+'s;--dl:'+(r()*3).toFixed(1)+'s"><svg><use href="#kr"/></svg></span>'}
+var n=Math.round(H/70);for(var i=0;i<n;i++){var s=8+r()*12;h+='<span class="tw" style="left:'+(r()*100)+'%;top:'+(r()*H)+'px;width:'+s+'px;height:'+s+'px;--d:'+(1.8+r()*2.4).toFixed(1)+'s;--dl:'+(r()*3).toFixed(1)+'s"><svg><use href="#kr"/></svg></span>'}
 var C=['#FFB3D2','#C9B3FF','#99CCFF','#FFD84D'];for(var j=0;j<8;j++){var s2=10+r()*10;h+='<span class="rise" style="left:'+(r()*100)+'%;width:'+s2+'px;height:'+s2+'px;color:'+C[j%4]+';--d:'+(10+r()*8).toFixed(1)+'s;--dl:'+(r()*10).toFixed(1)+'s;--dx:'+(r()*60-30).toFixed(0)+'px;position:fixed"><svg><use href="#ht"/></svg></span>'}
 var d=document.createElement('div');d.setAttribute('aria-hidden','true');d.innerHTML=h;pg.insertBefore(d,pg.firstChild)})();
 /* 音楽（曲のファイルがあるときだけボタンと確認を出す） */
@@ -388,14 +381,14 @@ window.omHasBgm=fetch('oshi-bgm.mp3',{method:'HEAD'}).then(function(r){ok=r.ok;i
 (function(){var boot=document.getElementById('boot'),ask=document.getElementById('ask'),t0=Date.now(),imgs=[].slice.call(document.querySelectorAll('.hero img')),n=0,fin=false;
 function enter(on){ask.classList.remove('show');setTimeout(function(){ask.hidden=true},300);document.documentElement.classList.remove('lock');document.documentElement.classList.add('enter');window.omSound(on)}
 document.getElementById('asky').onclick=function(){enter(true)};document.getElementById('askn').onclick=function(){enter(false)};
-function finish(){if(fin)return;fin=true;window.omHasBgm.then(function(has){if(!has)enter(false)})}
+function finish(){if(fin)return;fin=true;window.omHasBgm.then(function(has){if(has){ask.hidden=false;void ask.offsetWidth;ask.classList.add('show')}else enter(false)})}
 finish()})();
 /* 推しの切りかえ（見本） */
 (function(){var m=document.getElementById('multi'),cs=m.querySelectorAll('.chk'),bs=document.querySelectorAll('.tabs button');
 bs.forEach(function(b){b.addEventListener('click',function(){var k=+b.dataset.o;bs.forEach(function(x,i){x.setAttribute('aria-pressed',i===k?'true':'false')});cs.forEach(function(c,i){c.classList.toggle('on',i===k)})})})})();
 /* 動画は見えているときだけ再生 */
 (function(){var vs=[].slice.call(document.querySelectorAll('video.cv'));if(!('IntersectionObserver'in window)){vs.forEach(function(v){v.preload='auto';v.play()});return}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(v.preload==='none')v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{rootMargin:'0px',threshold:.15});vs.forEach(function(v){io.observe(v)})})();
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(v.preload==='none')v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{rootMargin:'150px 0px'});vs.forEach(function(v){io.observe(v)})})();
 /* ぽんっと出す・画面の外の動きを止める */
 (function(){if(!('IntersectionObserver'in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{rootMargin:'0px 0px 40px 0px'});
 document.querySelectorAll('.fc,.mc,.multi,.cta,.hd').forEach(function(el,i){el.classList.add('rv');if(el.classList.contains('mc'))el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
