@@ -337,7 +337,6 @@ h2 .tc{display:inline-block;width:.55em;height:1em;margin-left:4px;vertical-alig
 <p class="t dot" id="askt">音、出してもいい？</p><p class="s">BGMと、撃ったときの音が鳴るよ。<span class="nb">右上でいつでも切りかえOK</span></p>
 <div class="menu"><button type="button" class="mi" id="asky"><span class="cur"></span>はい</button><button type="button" class="mi" id="askn"><span class="cur"></span>いいえ</button></div>
 </div></div>
-<button class="edb dot" id="edb" type="button">ビート編集</button>
 <button class="snd" id="snd" type="button" aria-pressed="false" aria-label="音を出す"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h3.5L12 5v14l-4.5-4H4z" fill="currentColor"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="bh" data-px="heart" data-c="#FF2E93"></span><span id="sndt">OFF</span></button>
 <div class="red" id="red" hidden role="dialog" aria-label="リズムエディタ">
 <div class="rh"><b class="dot">リズムエディタ</b><button type="button" class="rx" id="rClose" aria-label="とじる"><i></i><i></i></button></div>
@@ -565,7 +564,7 @@ function bsr(t){var a=fpsST,lo=0,hi=a.length-1;while(lo<hi){var m=(lo+hi)>>1;if(
 function tOf(j){return R.o+fpsST[Math.max(0,Math.min(fpsST.length-1,j))]}
 function look(){var el=TR===0?document.querySelector('.play .sw'):document.querySelector('.hud');if(!el)return;var r=el.getBoundingClientRect(),y=scrollY+r.top-(TR===0?60:10);scrollTo({top:Math.max(0,y),behavior:'smooth'})}
 function open(){load();red.hidden=false;look();openF=true;view=bgm.currentTime||0;size();ofs();sel();requestAnimationFrame(draw)}
-document.getElementById('edb').addEventListener('click',function(e){e.stopPropagation();open()});cp.addEventListener('click',function(){var n=Date.now();taps=n-tt<600?taps+1:1;tt=n;if(taps>=5){taps=0;open()}});
+cp.addEventListener('click',function(){var n=Date.now();taps=n-tt<600?taps+1:1;tt=n;if(taps>=5){taps=0;open()}});
 document.getElementById('rClose').onclick=function(){red.hidden=true;openF=false};
 function size(){cv.width=cv.clientWidth*dpr;cv.height=cv.clientHeight*dpr}
 addEventListener('resize',function(){if(openF)size()});
