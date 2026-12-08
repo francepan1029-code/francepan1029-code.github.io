@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>めざせ賞金王！ 爆走オート</title>
+<meta name="description" content="公営オートレースをもとにした3Dレース＆選手育成ゲーム。差すか、まくるか。養成所から賞金王をめざせ。">
+<!-- Xなどに URLを 貼ったときに 出る 画像と 説明（載せる 場所が 変わったら、下の URL 3か所を 直す） -->
+<link rel="canonical" href="https://francepan1029-code.github.io/bakusou.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="焼きぷりんちゃんのアプリ">
+<meta property="og:title" content="めざせ賞金王！ 爆走オート">
+<meta property="og:description" content="公営オートレースをもとにした3Dレース＆選手育成ゲーム。差すか、まくるか。養成所から賞金王をめざせ。">
+<meta property="og:url" content="https://francepan1029-code.github.io/bakusou.html">
+<meta property="og:image" content="https://francepan1029-code.github.io/bakusou-ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="めざせ賞金王！ 爆走オート。ナイターのコースを8台が駆けぬけるレース画面">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@TheSmallPrint6">
+<meta name="twitter:image" content="https://francepan1029-code.github.io/bakusou-ogp.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Dela+Gothic+One&family=M+PLUS+1p:wght@500;700;800;900&display=swap">
+<style>
+/* ===== 爆走オート 宣伝サイト（2026-12-07 作り直し：中継の画面）
+ 考え方
+ ・中継を見ている気分で、上から下へ「1レース」が進む。右上の のこり周回が スクロールで 減り、いちばん下が ゴール（ゴールが 見えると 人は 最後まで 進みたくなる）
+ ・背景は アスファルトの 黒。暗い 地の 上だと、写真と 車番の 色が いちばん あざやかに 見える
+ ・中継の 金色（黄）は「見てほしい・押してほしい」所だけ（配信ボタン・実況・ハンデ）。めったに 出ない 色ほど 目が 止まる
+ ・車番の 8色は、選手と 番号の 目印にだけ 使う（同じ 色は いつも 同じ 意味）
+ ・数字と 見出しは 右に 倒した 斜めの 字。左から右へ 読む 向きと 同じ 向きに 傾けると、前へ 進む 速さに 見える
+ ・人の 顔には 目が 集まる。顔は 大きく、文の すぐ そばに 置く
+ ・いちばん 最後を いちばん 盛り上げる（終わりの 印象が 全体の 印象に なる）
+*/
+:root{color-scheme:dark;
+ --bg:#07080c;--bg2:#0e1017;--panel:#151821;--line:#262a36;--ink:#f4f5f8;--sub:#a8aebd;--gold:#ffcf3a;--live:#ff2d3d;
+ --c1:#f4f4f4;--c2:#141414;--c3:#e0262c;--c4:#1f5ad6;--c5:#f5d01c;--c6:#169b46;--c7:#f27a16;--c8:#f17db1}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "M PLUS 1p","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+[hidden]{display:none!important}
+.nb{display:inline-block}
+.dg{font-family:"Dela Gothic One","M PLUS 1p",sans-serif;font-weight:400}
+.bc{font-family:"Barlow Condensed","M PLUS 1p",sans-serif;font-style:italic;font-weight:800;letter-spacing:.01em}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.k1{background:var(--c1);color:#111}.k2{background:var(--c2);color:#fff;box-shadow:inset 0 0 0 1px #555}.k3{background:var(--c3);color:#fff}.k4{background:var(--c4);color:#fff}.k5{background:var(--c5);color:#111}.k6{background:var(--c6);color:#fff}.k7{background:var(--c7);color:#fff}.k8{background:var(--c8);color:#111}
+.num{display:inline-grid;place-items:center;flex:none}
+
+/* ---- 中継の 帯（上に 固定） ---- */
+.bug{position:fixed;z-index:50;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 10px) max(14px,env(safe-area-inset-right,0px)) 10px max(14px,env(safe-area-inset-left,0px));font-size:12px;font-weight:800;letter-spacing:.08em;background:linear-gradient(180deg,rgba(7,8,12,.85),rgba(7,8,12,0));transition:background .3s}
+.bug.on{background:rgba(7,8,12,.94);box-shadow:0 1px 0 var(--line)}
+.bug .lv{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.bug .lv i{width:8px;height:8px;border-radius:50%;background:var(--live);box-shadow:0 0 10px var(--live);animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+.bug .ev{color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lapb{margin-left:auto;display:flex;align-items:baseline;gap:4px;background:#000;border-left:3px solid var(--gold);padding:3px 10px 4px;white-space:nowrap;color:#cfd3dc;font-size:11px}
+.lapb b{font-size:24px;line-height:1;color:#fff;min-width:.6em;text-align:center;display:inline-block}
+.lapb b.flip{animation:flip .45s cubic-bezier(.2,.9,.2,1)}
+@keyframes flip{from{transform:translateY(-60%);opacity:0}to{transform:none;opacity:1}}
+.lapb.goal{background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/10px 10px;border-left-color:#fff}
+.lapb.goal span,.lapb.goal b{background:#000;padding:0 4px}
+.snd{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.35);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.snd svg{width:56%;height:56%}
+
+/* ---- 1画面目 ---- */
+.hero{position:relative;overflow:hidden;isolation:isolate;padding-top:calc(env(safe-area-inset-top,0px) + 54px)}
+.hvw{position:relative;z-index:1;margin:0 calc(-1*max(18px,env(safe-area-inset-left,0px)));padding:calc(3.6vw + 4px) 0 calc(6.2vw + 22px)}
+.shot{position:relative;height:clamp(250px,74vw,520px);overflow:hidden;transform:skewY(-7deg);border-block:5px solid var(--gold);background:#000}
+.shot img{position:absolute;inset:-9% 0;width:100%;height:118%;max-width:none;object-fit:cover;object-position:50% 50%;background:#000;transform:skewY(7deg);animation:push 7s ease-out both}
+.cp{position:absolute;left:max(18px,env(safe-area-inset-left,0px));bottom:calc(6.2vw + 34px);z-index:3;margin:0;font-size:clamp(26px,7.8vw,54px);line-height:1.14;text-shadow:0 3px 14px #000,0 0 2px #000;animation:telin .5s cubic-bezier(.2,.9,.2,1) .9s both}
+.bars{position:absolute;left:0;right:0;bottom:calc(6.2vw + 2px);height:10px;display:grid;grid-template-columns:repeat(8,1fr);transform:skewY(-7deg);transform-origin:0 0}
+@keyframes push{from{transform:skewY(7deg) scale(1.12)}to{transform:skewY(7deg) scale(1)}}
+.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,rgba(7,8,12,.35) 0,rgba(7,8,12,0) 30%,rgba(7,8,12,0) 55%,rgba(7,8,12,.6) 100%)}
+.speed{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;mix-blend-mode:screen}
+.speed i{position:absolute;left:0;height:1.5px;width:40%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.75));animation:streak linear infinite}
+@keyframes streak{from{transform:translateX(260%)}to{transform:translateX(-120%)}}
+.hero .logo{position:relative;z-index:3;width:min(74%,400px);aspect-ratio:688/571;margin:0 0 clamp(-140px,-25vw,-70px) -1%;transform:rotate(-7deg) skewX(-9deg);filter:drop-shadow(0 8px 18px rgba(0,0,0,.8))}
+.logo img{position:absolute;inset:0;width:100%;height:100%}
+.logo .l1{animation:slam .32s cubic-bezier(.3,1.5,.4,1) .3s both}.logo .l2{animation:slide .32s cubic-bezier(.1,.9,.2,1) .7s both}.logo .l0{animation:wipe .36s ease-out 1s both}
+@keyframes slam{0%{transform:scale(4);opacity:0}55%{opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes slide{from{transform:translateX(60vw) scaleX(1.5);opacity:0}to{transform:none;opacity:1}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.tel{position:relative;z-index:3;display:flex;align-items:stretch;margin:0 calc(-1*max(18px,env(safe-area-inset-left,0px))) 0;background:#000;border-block:1px solid #ffffff22;overflow:hidden}
+.tel span{flex:none;display:grid;place-items:center;background:var(--gold);color:#111;font-size:12px;font-weight:900;letter-spacing:.12em;padding:0 12px}
+.tel b{padding:10px 14px;font-size:clamp(19px,5.4vw,30px);line-height:1.2;white-space:nowrap;animation:telin .5s cubic-bezier(.2,.9,.2,1) .5s both}.tel b.sw{animation:telsw .45s cubic-bezier(.2,.9,.2,1) both}@keyframes telsw{from{transform:translateX(60px) skewX(-12deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes telin{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+.lead{margin:18px 0 0;font-weight:700;color:#e3e6ee;max-width:36em}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.rc{position:relative;height:clamp(190px,46vw,300px);overflow:hidden;background:radial-gradient(ellipse 80% 70% at 50% 20%,#232838,#0d0f16);border-bottom:4px solid var(--k)}
+.rc img{position:absolute;left:50%;top:10px;height:220%;width:auto;max-width:none;transform:translateX(-50%);filter:drop-shadow(0 10px 16px rgba(0,0,0,.5))}
+.rc .tg{position:absolute;left:8px;top:8px;z-index:2;font-size:11px;font-weight:800;background:rgba(0,0,0,.72);padding:2px 8px;letter-spacing:.04em}
+.rc .nm{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:center;gap:8px;padding:22px 10px 8px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.92) 45%)}
+.rc .nm .num{width:28px;height:28px;font-size:20px}
+.rc .nm b{font-size:clamp(13px,3.7vw,18px);font-weight:900;letter-spacing:.04em;white-space:nowrap}
+.rc .nm em{margin-left:auto;font-style:normal;color:var(--gold);font-size:clamp(12px,3.4vw,15px)}
+.rc .nm{gap:6px;padding-left:8px;padding-right:8px}.rc .nm .num{width:24px;height:24px;font-size:17px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.store{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:6px 8px;text-decoration:none;font-weight:900;line-height:1.15;border:1.5px solid var(--gold);color:var(--gold)}
+.store.p{background:var(--gold);color:#111}
+.store svg{width:22px;height:22px;flex:none}
+.store small{display:block;font-size:10.5px;font-weight:700;opacity:.8}
+.store b{display:block;font-size:clamp(14px,3.9vw,16px);white-space:nowrap}
+.note{font-size:12.5px;color:var(--sub);margin:10px 0 0}
+@media(max-width:380px){.bug .ev{display:none}.store svg{display:none}.lead{font-size:14.5px}}
+@media(max-width:350px){.rc .nm em{display:none}}
+@media(min-width:900px){
+ .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:40px;align-items:end}
+ .hero .logo{grid-column:1/-1;grid-row:1;margin:0 0 -120px 1%;width:400px;transform:rotate(-4deg) skewX(-9deg)}
+ .hero .hvw{grid-column:1/-1;grid-row:2;margin:0;padding:50px 0 80px}
+ .hero .shot{height:460px;transform:skewY(-4deg)}.shot img{object-position:50% 50%}
+ .hero .bars{bottom:44px;transform:skewY(-4deg)}.hero .cp{left:24px;bottom:110px}
+ .tel{grid-column:1;grid-row:3;margin:0;align-self:start}
+ .hero .side{grid-column:2;grid-row:3;position:relative;z-index:3}
+}
+
+/* ---- 電光掲示板 ---- */
+.led{margin-top:34px;background:#050505;overflow:hidden;position:relative;border-block:1px solid #1d1d1d}
+.led::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,rgba(0,0,0,0) 38%,rgba(5,5,5,.9) 42%) 0 0/4px 4px}
+.led .row{display:flex;width:max-content;animation:tick 46s linear infinite}
+.led span{padding:11px 26px;font-size:clamp(16px,2vw,21px);font-weight:900;color:#ffb21a;white-space:nowrap;text-shadow:0 0 6px rgba(255,150,20,.9)}
+.led span b{color:#8dffb8;text-shadow:0 0 6px rgba(80,255,150,.9)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---- 区切り：周回の 札 ---- */
+.sec{padding-block:clamp(64px,10vw,120px)}
+.lapcard{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.lapcard .bc{font-size:15px;color:#111;background:var(--gold);padding:1px 10px;transform:skewX(-12deg)}
+.lapcard span{font-size:13px;font-weight:800;color:var(--sub);letter-spacing:.08em}
+.lapcard::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.h2{font-size:clamp(24px,7.6vw,58px);line-height:1.15;margin:0;letter-spacing:-.01em}
+.intro{color:var(--sub);margin:14px 0 0;max-width:38em}
+
+/* ---- 見どころ（リプレイ） ---- */
+.plays{display:grid;gap:clamp(40px,6vw,72px);margin-top:clamp(32px,5vw,56px)}
+.play{display:grid;gap:16px;align-items:center}
+.rp{position:relative;overflow:hidden;background:#000;aspect-ratio:16/9}
+.rp img{width:100%;height:100%;object-fit:cover}
+.rp .tag{position:absolute;left:10px;top:10px;font-size:11px;font-weight:900;letter-spacing:.14em;background:rgba(0,0,0,.75);padding:3px 8px;display:flex;align-items:center;gap:6px}
+.rp .tag::before{content:"";width:0;height:0;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent var(--gold)}
+.rp .say{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.88) 50%);font-size:clamp(17px,4.6vw,24px);line-height:1.25}
+.rp .say small{display:block;font-family:"M PLUS 1p",sans-serif;font-size:11px;font-weight:900;color:var(--gold);letter-spacing:.14em;margin-bottom:2px}
+.rp.tall{aspect-ratio:auto;background:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;overflow:visible}
+.rp.tall img{aspect-ratio:9/19.5;height:auto;object-fit:cover;object-position:50% 0;border-radius:12px;border:1px solid var(--line)}
+.play h3{display:flex;align-items:center;gap:12px;font-size:clamp(22px,6vw,32px);line-height:1.25;margin:0 0 8px}
+.play h3 .num{width:40px;height:40px;font-size:24px;transform:skewX(-10deg)}
+.play p{margin:0;color:#d4d8e2}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.chips li{font-size:12.5px;font-weight:800;padding:3px 10px;border:1px solid var(--line);background:var(--panel);color:#dfe3ec}
+@media(min-width:900px){.play{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px}.play:nth-child(even) .rp{order:2}}
+
+/* ---- 人間模様（相関図） ---- */
+.drama{background:radial-gradient(ellipse 90% 60% at 50% 40%,#151a2a 0%,var(--bg) 70%)}
+.map{position:relative;margin-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.me{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:14px;background:linear-gradient(90deg,rgba(255,207,58,.16),rgba(255,207,58,0));border-left:4px solid var(--gold)}
+.me .av{flex:none;width:58px;height:58px;border-radius:50%;background:#1d2029;border:2px solid var(--gold);overflow:hidden}.me .av svg{width:100%;height:100%;display:block}
+.me b{display:block;font-size:20px}
+.me small{color:var(--sub);font-size:13px;font-weight:700}
+.pc{position:relative;display:grid;grid-template-rows:auto 1fr;background:var(--panel);border-top:3px solid var(--rk);overflow:hidden}
+.pc .face{position:relative;height:clamp(150px,40vw,220px);overflow:hidden;background:linear-gradient(180deg,color-mix(in srgb,var(--rk) 28%,#151821),#151821 85%)}
+.pc .face img{position:absolute;left:50%;top:8px;width:92%;height:auto;max-width:none;transform:translateX(-50%)}
+.pc .rel{position:absolute;left:0;top:10px;z-index:2;background:var(--rk);color:var(--rt,#fff);font-size:12px;font-weight:900;padding:3px 10px 3px 8px;letter-spacing:.06em}
+.pc .bd{padding:10px 12px 14px}
+.pc h3{font-size:17px;line-height:1.3;margin:0}
+.pc h3 small{display:block;white-space:nowrap;overflow:hidden;text-overflow:clip;font-size:clamp(10px,2.9vw,11.5px);font-weight:700;color:var(--sub)}
+.pc q{display:block;margin-top:8px;font-size:13.5px;line-height:1.6;color:#e6e9f1;quotes:none}
+@media(min-width:760px){.map{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1000px){.map{grid-template-columns:repeat(6,minmax(0,1fr))}.me{grid-column:1/-1}}
+
+/* ---- 選手（出走表） ---- */
+.spot{display:grid;gap:18px;margin-top:clamp(28px,4vw,44px)}
+.stage{position:relative;height:clamp(340px,90vw,560px);overflow:hidden;background:radial-gradient(ellipse 70% 60% at 50% 30%,#1f2433,var(--bg) 75%);touch-action:pan-y;cursor:grab}
+.stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(180deg,transparent,var(--bg))}
+.stage img{position:absolute;left:50%;bottom:0;height:100%;width:auto;max-width:none;transform:translateX(-50%);will-change:transform,opacity}
+.stage .go{animation:enter .5s cubic-bezier(.2,.9,.2,1) both}
+@keyframes enter{from{opacity:0;transform:translateX(-30%)}to{opacity:1;transform:translateX(-50%)}}
+.arw{position:absolute;top:calc(50% - 22px);z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.arw svg{width:60%;height:60%}.arw.l{left:6px}.arw.r{right:6px}
+.cnt{position:absolute;right:10px;bottom:10px;z-index:3;font-size:13px;background:#000;padding:2px 10px}
+.prof{background:var(--panel);border-left:4px solid var(--rk,var(--gold));padding:16px}
+.prof .hd{display:flex;align-items:center;gap:10px}
+.prof .hd .num{width:34px;height:34px;font-size:22px}
+.prof h3{font-size:clamp(26px,7vw,40px);line-height:1.1;margin:0}
+.prof .role{margin-left:auto;font-size:12px;font-weight:900;color:#111;background:var(--gold);padding:2px 10px}
+.prof .role:empty{display:none}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;padding:0;list-style:none}
+.meta li{font-size:13px;font-weight:800;padding:2px 10px;border:1px solid var(--line);background:#0d0f15}
+.prof p{margin:0;color:#dfe3ec}
+.prof dl{display:flex;gap:10px;margin:10px 0 0;font-size:14px}.prof dt{color:var(--gold);font-weight:800}.prof dd{margin:0;color:var(--sub)}
+.thumbs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.thumbs button{position:relative;aspect-ratio:1;padding:0;border:0;background:#fff;cursor:pointer;overflow:hidden;outline-offset:2px}
+.thumbs button img{width:100%;height:100%;object-fit:cover}
+.thumbs button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--k)}
+.thumbs button[aria-pressed=true]{box-shadow:0 0 0 3px var(--gold)}
+.count{margin:10px 0 0;color:var(--sub);font-size:13.5px}
+@media(min-width:900px){.spot{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}.thumbs{grid-template-columns:repeat(13,minmax(0,1fr));grid-column:1/-1}}
+
+/* ---- 会場（中継先） ---- */
+.venues{display:grid;gap:12px;margin-top:clamp(28px,4vw,44px)}
+.vn{display:grid;grid-template-columns:38% 1fr;background:var(--panel);overflow:hidden;border-left:4px solid var(--vc)}
+.vn .pano{position:relative;overflow:hidden;min-height:104px;background:#0b0d14}
+.vn .pt{position:absolute;left:0;top:0;height:100%;aspect-ratio:var(--ar,6);background:var(--pi) 0 0/50% 100% repeat-x;animation:panx var(--du,24s) linear infinite;animation-delay:var(--pd,0s);will-change:transform;backface-visibility:hidden}
+@keyframes panx{to{transform:translateX(-50%)}}
+.vn .bd{padding:12px 14px}
+.vn h3{font-size:18px;line-height:1.3;margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vn h3 span{font-family:"M PLUS 1p",sans-serif;font-size:11px;font-weight:900;padding:1px 8px;background:#000;color:#fff;border:1px solid #333}
+.vn p{margin:4px 0 0;font-size:14px;color:var(--sub)}
+@media(min-width:900px){.venues{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---- 画面 ---- */
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 14px;margin-top:clamp(24px,4vw,40px);scrollbar-color:var(--line) transparent}
+.gal figure{flex:0 0 clamp(170px,44vw,240px);margin:0;scroll-snap-align:start}
+.gal img{width:100%;aspect-ratio:9/19.5;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.gal figcaption{font-size:13px;font-weight:800;color:var(--sub);margin-top:6px}
+
+/* ---- ゴール ---- */
+.goal{position:relative;overflow:hidden;isolation:isolate;text-align:center}
+.goal .chk{height:28px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/28px 28px}
+.goal .bgi{position:absolute;inset:28px 0 0;z-index:-1}
+.goal .bgi img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:.35}
+.goal .bgi::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 80% 70% at 50% 45%,rgba(7,8,12,.35),var(--bg) 85%)}
+.goal .in{padding-block:clamp(70px,11vw,130px)}
+.goal .fin{display:inline-block;font-size:14px;color:#111;background:var(--gold);padding:2px 14px;transform:skewX(-12deg);margin-bottom:18px}
+.goal h2{font-size:clamp(34px,10vw,72px);line-height:1.12;margin:0;text-shadow:0 4px 24px rgba(0,0,0,.6)}
+.goal p{color:#e3e6ee;margin:16px auto 0;max-width:30em}
+.goal .btns{max-width:480px;margin:24px auto 0}
+footer{border-top:1px solid var(--line);padding-block:28px;font-size:13.5px;color:var(--sub)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;align-items:center}
+footer ul{display:flex;flex-wrap:wrap;gap:6px 20px;list-style:none;margin:0;padding:0}
+footer a{text-decoration:none}footer a:hover{color:var(--ink);text-decoration:underline}
+
+/* ---- BGMの 確認 ---- */
+html.hold *,html.hold *::before,html.hold *::after{animation-play-state:paused!important}
+html.hold,html.hold body{overflow:hidden;overscroll-behavior:none}html.hold body{position:fixed;inset:0;width:100%}
+.bgmq{touch-action:none}
+.bgmq{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;background:rgba(7,8,12,.7);backdrop-filter:blur(3px)}
+.bgmq .bx{width:min(340px,100%);background:#fff;color:#111;padding:24px 20px 20px;text-align:center;border-top:5px solid var(--gold)}
+.bgmq p{margin:0 0 16px;font-size:16px;font-weight:800}
+.bgmq .row{display:flex;gap:10px}
+.bgmq button{flex:1;min-height:46px;font:inherit;font-weight:900;cursor:pointer;border:1px solid #ccc;background:#fff;color:#111}
+.bgmq button.y{background:#111;border-color:#111;color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* ---- 2026-12-07 選手の 絵の 背景は 白（あっきーさん） ---- */
+.rc{background:#fff}
+.rc img{filter:none}
+.pc .face{background:#fff}
+.stage{background:#fff}
+.stage::after{display:none}
+.arw{background:rgba(0,0,0,.72)}
+
+/* ---- 2026-12-07 動き（あっきーさん「サイトの動きがほしい」）
+   ・上の 細い 線：ページを 進むと、車番の 色の 点が 左から右へ 走る（どこまで 来たかが 分かる）
+   ・見出し：金色の 帯が 左から右へ 走りぬけて、字が 出る
+   ・リプレイ：写真が ゆっくり 寄って 流れ、実況の 字が 右から すべりこむ
+   ・人間模様：選手紹介の ように、ひとりずつ 順に 出る
+   ・会場：遠くの 景色が ゆっくり 横に 流れる
+   ・ボタン：光が 斜めに 走る ／ ゴール：チェッカーの 旗が 流れる
+   動きを へらす 設定の 端末では、ぜんぶ 止まる ---- */
+.prog{position:fixed;z-index:51;left:0;right:0;top:0;height:3px;background:rgba(255,255,255,.08);pointer-events:none}
+.prog i{position:absolute;left:0;top:0;bottom:0;width:100%;transform-origin:0 50%;transform:scaleX(var(--pg,0));background:linear-gradient(90deg,var(--c1),var(--c3),var(--c4),var(--c5),var(--c6),var(--c7),var(--c8))}
+.prog b{position:absolute;top:-3px;left:calc(var(--pg,0)*100%);width:14px;height:9px;margin-left:-12px;background:#fff;transform:skewX(-24deg);box-shadow:0 0 10px #fff,-10px 0 12px rgba(255,255,255,.6)}
+.duo .rc{animation:rcin .45s cubic-bezier(.2,.9,.2,1) .15s both}
+.duo .rc+.rc{animation-name:rcin2;animation-delay:.25s}
+@keyframes rcin{from{transform:translateX(-40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes rcin2{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+.store.p{position:relative;overflow:hidden}
+.store.p::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:shine 3.6s ease-in-out infinite}
+@keyframes shine{0%,62%{left:-60%}100%{left:130%}}
+.js .h2{clip-path:inset(0 100% 0 0)}
+.js .in .h2{clip-path:inset(0);transition:clip-path .55s cubic-bezier(.2,.8,.2,1) .12s}
+.js .lapcard .bc{transform:skewX(-12deg) translateX(-120%);opacity:0}
+.js .in .lapcard .bc{transform:skewX(-12deg);opacity:1;transition:transform .4s cubic-bezier(.2,.9,.2,1),opacity .2s}
+.js .lapcard::after{transform:scaleX(0);transform-origin:0 50%}
+.js .in .lapcard::after{transform:none;transition:transform .7s ease-out .2s}
+.js .play .rp img{transform:scale(1.18) translateX(3%)}
+.js .play.in .rp img{transform:scale(1.04);transition:transform 6s cubic-bezier(.2,.6,.2,1)}
+.js .play .rp:not(.tall){clip-path:inset(0 0 0 100%)}
+.js .play.in .rp:not(.tall){clip-path:inset(0);transition:clip-path .5s cubic-bezier(.2,.8,.2,1)}
+.js .play .say{transform:translateX(60px);opacity:0}
+.js .play.in .say{transform:none;opacity:1;transition:transform .45s cubic-bezier(.2,.9,.2,1) .45s,opacity .3s .45s}
+.rp .tag{animation:blink 1.6s ease-in-out infinite}
+.js .play h3 .num{transform:skewX(-10deg) scale(0)}
+.js .play.in h3 .num{transform:skewX(-10deg);transition:transform .35s cubic-bezier(.3,1.6,.4,1) .3s}
+.js .pc{opacity:0;transform:translateY(26px) scale(.96)}
+.js .pc.in{opacity:1;transform:none;transition:transform .5s cubic-bezier(.2,.9,.2,1),opacity .35s;transition-delay:var(--d,0s)}
+.js .pc .rel{transform:translateX(-110%)}
+.js .pc.in .rel{transform:none;transition:transform .35s cubic-bezier(.2,.9,.2,1);transition-delay:calc(var(--d,0s) + .25s)}
+.js .me{clip-path:inset(0 100% 0 0)}
+.js .me.in{clip-path:inset(0);transition:clip-path .5s ease-out}
+.vn 
+@keyframes pan{to{background-position-x:-1200px}}
+.js .vn{opacity:0;transform:translateX(-30px)}
+.js .vn.in{opacity:1;transform:none;transition:transform .45s cubic-bezier(.2,.9,.2,1),opacity .3s;transition-delay:var(--d,0s)}
+.goal .chk{animation:flag 1.2s linear infinite}
+@keyframes flag{to{background-position-x:56px}}
+.js .goal h2{transform:scale(1.5);opacity:0}
+.js .goal.in h2{transform:none;opacity:1;transition:transform .4s cubic-bezier(.3,1.5,.4,1) .15s,opacity .2s .15s}
+.js .goal .fin{transform:skewX(-12deg) scale(0)}
+.js .goal.in .fin{transform:skewX(-12deg);transition:transform .3s cubic-bezier(.3,1.6,.4,1)}
+@media(prefers-reduced-motion:reduce){.js .h2,.js .play .rp:not(.tall),.js .me{clip-path:none!important}.js .pc,.js .vn,.js .play .say,.js .goal h2{opacity:1!important;transform:none!important}.js .lapcard .bc,.js .goal .fin{opacity:1!important;transform:skewX(-12deg)!important}.js .play h3 .num{transform:skewX(-10deg)!important}.js .pc .rel,.js .play .rp img{transform:none!important}}
+
+/* ---- 2026-12-07 選手を サイトの あちこちに（あっきーさん「全部 乗せるんじゃなくて 散りばめて」） ---- */
+.aces{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.aces .al{grid-column:1/-1;font-size:12px;font-weight:900;color:var(--gold);letter-spacing:.06em}
+.ac{display:flex;align-items:center;gap:8px;background:var(--panel);border-left:4px solid var(--k);padding-right:6px;overflow:hidden}
+.ac .ph{flex:none;width:clamp(52px,16vw,72px);aspect-ratio:1;background:#fff;overflow:hidden}
+.ac .ph img{width:150%;max-width:none;margin:-4% 0 0 -25%}
+.ac p{margin:0;line-height:1.3}
+.ac b{display:block;font-size:clamp(13px,3.6vw,15.5px);white-space:nowrap}
+.ac small{display:block;font-size:10.5px;color:var(--sub);line-height:1.35}
+.vn{grid-template-rows:auto auto}
+.vn .loc{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:10px 12px 12px;border-top:1px solid var(--line)}
+.vn .loc .ll{flex:0 0 100%;font-size:11.5px;font-weight:900;color:var(--gold);letter-spacing:.06em}
+.vn .loc figure{margin:0;display:flex;align-items:center;gap:6px}
+.vn .loc img{width:40px;height:40px;background:#fff;border-radius:50%;object-fit:cover}
+.vn .loc figcaption{font-size:10.5px;color:var(--sub);line-height:1.25}
+.vn .loc figcaption b{display:block;font-size:12.5px;color:var(--ink);white-space:nowrap}
+.kings{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:420px;margin:0 auto 22px}
+.kings figure{margin:0;background:#fff;position:relative;overflow:hidden;aspect-ratio:1/1.05;border-bottom:4px solid var(--gold)}
+.kings img{width:104%;max-width:none;margin-left:-2%}
+.kings figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 6px 6px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.9) 50%);font-weight:900;font-size:15px;color:#fff}
+.kings figcaption small{display:block;font-size:11px;color:var(--gold)}
+.js .ac{opacity:0;transform:translateX(-24px)}
+.js .play.in .ac{opacity:1;transform:none;transition:transform .45s cubic-bezier(.2,.9,.2,1) .7s,opacity .3s .7s}
+.js .play.in .ac+.ac{transition-delay:.85s}
+.js .kings figure{opacity:0;transform:translateY(30px)}
+.js .goal.in .kings figure{opacity:1;transform:none;transition:transform .5s cubic-bezier(.2,.9,.2,1) .3s,opacity .3s .3s}
+.js .goal.in .kings figure+figure{transition-delay:.45s}
+@media(prefers-reduced-motion:reduce){.js .ac,.js .kings figure{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+
+<script>document.documentElement.classList.add("hold")</script>
+<div class="prog" aria-hidden="true"><i></i><b></b></div>
+<div class="bug" id="bug">
+ <span class="lv"><i aria-hidden="true"></i>LIVE</span>
+ <span class="ev">爆走オート　近日配信</span>
+ <span class="lapb" id="lapb" aria-label="のこり周回"><span>のこり</span><b class="bc" id="lapN">5</b><span>周</span></span>
+ <button class="snd" id="snd" type="button" aria-label="BGMを流す" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5h4l5-4v13l-5-4H3z" fill="currentColor"/><g id="sndOn" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a7.5 7.5 0 0 1 0 11"/></g><g id="sndOff" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></g></svg></button>
+</div>
+<div class="bgmq" id="bgmQ" role="dialog" aria-modal="true" aria-labelledby="bgmT"><div class="bx"><p id="bgmT">このサイトは主題歌<br>「No Brake」が流れます。</p><div class="row"><button type="button" class="y" id="bgmY">流す</button><button type="button" id="bgmN">流さない</button></div></div></div>
+<audio id="bgm" src="no_brake.mp3" loop preload="none"></audio>
+
+<header class="hero" id="top" data-lap="5">
+ <div class="wrap">
+    <h1 class="logo" aria-label="めざせ賞金王！ 爆走オート"><img class="l0" src="L_band.webp" alt=""><img class="l1" src="L_k1.webp" alt=""><img class="l2" src="L_k2.webp" alt=""></h1>
+    <div class="hvw"><div class="shot"><img id="hv" src="hero8.webp" width="2400" height="2100" fetchpriority="high" alt="ナイターの赤城野オートで、5号車を先頭に8台が入り乱れてカーブを曲がるレース画面"><div class="speed" id="speed" aria-hidden="true"></div></div><p class="cp dg" aria-hidden="true"><span class="nb">差すか、</span><br><span class="nb">まくるか。</span></p><div class="bars" aria-hidden="true"><i class="k1"></i><i class="k2"></i><i class="k3"></i><i class="k4"></i><i class="k5"></i><i class="k6"></i><i class="k7"></i><i class="k8"></i></div></div>
+  <div class="tel" aria-live="off"><span>実況</span><b class="dg" id="telB">内から差したーッ！</b></div>
+  <div class="side">
+   <p class="lead"><span class="nb">公営オートレースをもとにした、</span><span class="nb">3Dのレース＆選手育成ゲーム。</span><span class="nb">ハンデ戦の8台が、</span><span class="nb">1周500mの楕円を駆けぬける。</span></p>
+   <div class="duo">
+    <div class="rc" style="--k:var(--c5)"><span class="tg">逃げの名手</span><img src="t_28.webp" alt="天野 灯" fetchpriority="high"><div class="nm"><span class="num bc k5">5</span><b>天野 灯</b><em class="bc">40m</em></div></div>
+    <div class="rc" style="--k:var(--c7)"><span class="tg">周防灘の勝負師</span><img src="t_59.webp" alt="嵐山 迅雷" fetchpriority="high"><div class="nm"><span class="num bc k7">7</span><b>嵐山 迅雷</b><em class="bc">40m</em></div></div>
+   </div>
+   <div class="btns">
+    <span class="store p" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#111" d="M3.6 2.2 13.4 12l-9.8 9.8c-.4-.2-.6-.6-.6-1.1V3.3c0-.5.2-.9.6-1.1zM16.6 15.2l-3.2-3.2 3.2-3.2 3.7 2.1c.9.5.9 1.8 0 2.3zM13.4 12 3.6 21.8c.3.2.8.2 1.2 0l11.8-6.6zM4.8 2.2c-.4-.2-.9-.2-1.2 0L13.4 12l3.2-3.2z"/></svg><span><small>近日配信</small><b>Google Play</b></span></span>
+    <span class="store" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.1-1.2 2.9-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.4-1-2.4-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg><span><small>近日配信</small><b>App Store</b></span></span>
+   </div>
+   <p class="note">基本プレイ無料（アプリ内課金あり）</p>
+  </div>
+ </div>
+ <div class="led" aria-label="電光掲示板"><div class="row" id="led"></div></div>
+</header>
+
+<section class="sec" id="plays" data-lap="4"><div class="wrap">
+ <div class="lapcard"><b class="bc">LAP 2</b><span>見どころ</span></div>
+ <h2 class="h2 dg"><span class="nb">1レースに、</span><span class="nb">見せ場が</span><span class="nb">つまってる。</span></h2>
+ <div class="plays">
+  <article class="play">
+   <div class="rp"><img src="r_rain.webp" alt="雨の走路で8号車と7号車が競り合う" loading="lazy"><span class="tag">REPLAY</span><p class="say dg"><small>実況</small>外から、まくったーッ！</p></div>
+   <div><h3 class="dg"><span class="num bc k1">1</span><span><span class="nb">差すか、</span><span class="nb">まくるか。</span></span></h3>
+    <p>内側から抜けば「差し」、外からかぶせれば「まくり」。アクセルと内・外のボタンで前の1台をとらえる。開けすぎれば、タイヤがすべってスリップ。</p>
+    <ul class="chips"><li>8台のハンデ戦</li><li>差し・まくり</li><li>スリップ</li></ul>
+    <div class="aces"><span class="al">差しの名手・まくりの名手</span><div class="ac" style="--k:var(--c4)"><div class="ph"><img src="c_02.webp" alt="黒瀬 迅" loading="lazy"></div><p><b>黒瀬 迅</b><small>SG常連・赤城野・差し</small></p></div><div class="ac" style="--k:var(--c3)"><div class="ph"><img src="c_46.webp" alt="不知火 暁" loading="lazy"></div><p><b>不知火 暁</b><small>S級・筑前坂・まくり</small></p></div></div></div>
+  </article>
+  <article class="play">
+   <div class="rp"><img src="r_day.webp" alt="昼の会場で1号車と4号車が競り合う" loading="lazy"><span class="tag">REPLAY</span><p class="say dg"><small>実況</small>好スタート！ 一気に前へ！</p></div>
+   <div><h3 class="dg"><span class="num bc k2">2</span><span><span class="nb">大時計の針で、</span><span class="nb">スタート。</span></span></h3>
+    <p>針が真上に来た瞬間にアクセル。早すぎればフライングで発走のやり直し、同じ選手の2回目は失格。雨の日は走路がぬれて、もっとすべる。</p>
+    <ul class="chips"><li>フライングは再発走</li><li>晴れ・雨・風</li><li>一般戦6周〜優勝戦10周</li></ul>
+    <div class="aces"><span class="al">スタートが速い、逃げの名手</span><div class="ac" style="--k:var(--c1)"><div class="ph"><img src="c_63.webp" alt="白鷺 修羅" loading="lazy"></div><p><b>白鷺 修羅</b><small>SG常連・筑前坂・逃げ</small></p></div><div class="ac" style="--k:var(--c5)"><div class="ph"><img src="c_w13.webp" alt="黒木 紗月" loading="lazy"></div><p><b>黒木 紗月</b><small>S級・彩ノ宮・逃げ</small></p></div></div></div>
+  </article>
+  <article class="play">
+   <div class="rp"><img src="r_voice.webp" alt="ナイターの赤城野オートで7号車と6号車が競り合う" loading="lazy"><span class="tag">REPLAY</span><p class="say dg"><small>実況</small>7号車、先頭に立った！</p></div>
+   <div><h3 class="dg"><span class="num bc k3">3</span><span><span class="nb">会場ごとの声で、</span><span class="nb">実況が熱い。</span></span></h3>
+    <p>会場ごとに、別の声の実況。スタート、差し、まくり、最終周、ゴール後の着順の読み上げまで。自分の号車の名前も呼ばれる。観衆のどよめきは、優勝戦ほど大きくなる。</p>
+    <ul class="chips"><li>会場ごとの実況</li><li>号車の呼び上げ</li><li>着順の読み上げ</li></ul>
+    <div class="aces"><span class="al">場内をわかせる選手</span><div class="ac" style="--k:var(--c7)"><div class="ph"><img src="c_n00.webp" alt="火野 烈" loading="lazy"></div><p><b>火野 烈</b><small>B級・赤城野・まくり</small></p></div><div class="ac" style="--k:var(--c8)"><div class="ph"><img src="c_w22.webp" alt="鳴海 紫苑" loading="lazy"></div><p><b>鳴海 紫苑</b><small>SG常連・筑前坂・まくり</small></p></div></div></div>
+  </article>
+ </div>
+</div></section>
+
+<section class="sec drama" id="drama" data-lap="3"><div class="wrap">
+ <div class="lapcard"><b class="bc">LAP 3</b><span>人間模様</span></div>
+ <h2 class="h2 dg"><span class="nb">走るのは、</span><span class="nb">バイクだけ</span><span class="nb">じゃない。</span></h2>
+ <p class="intro">物語は、養成所の卒業記念レースから。口では教えない師匠、毎回ちがう手で挑むライバル、同じ日に卒業した仲間たち。B級からA級、S級、そしてSGの頂点へ。</p>
+ <div class="map">
+  <div class="me"><span class="av" aria-hidden="true"><svg viewBox="0 0 58 58"><circle cx="29" cy="22" r="10" fill="#4a5062"/><path d="M9 54c2-12 10-18 20-18s18 6 20 18z" fill="#4a5062"/></svg></span><div><b class="dg">あなた</b><small>養成所を出たばかりの新人。B級から。</small></div></div>
+  <article class="pc" style="--rk:var(--c7)"><span class="rel">師匠</span><div class="face"><img src="c_01.webp" alt="大河原 鉄" loading="lazy"></div><div class="bd"><h3><small>元SG・彩ノ宮</small>大河原 鉄</h3><q>元SG選手。15年間ひとりも弟子を取らなかった職人肌。口では教えず、エンジンの音で車と人を見る。</q></div></article>
+  <article class="pc" style="--rk:var(--c3)"><span class="rel">ライバル</span><div class="face"><img src="c_n38.webp" alt="赤羽 弾" loading="lazy"></div><div class="bd"><h3><small>同期・遠江浜</small>赤羽 弾</h3><q>養成所の同期でライバル。口ぐせは「仮説がある」。毎回ちがう手で挑んでくる。</q></div></article>
+  <article class="pc" style="--rk:var(--c4)"><span class="rel">宿敵</span><div class="face"><img src="c_12.webp" alt="氷室 圭" loading="lazy"></div><div class="bd"><h3><small>周防灘・逃げ</small>氷室 圭</h3><q>冷静な先行型。スタートから先頭に立ち、後ろを見ずに逃げ切る。表情がほとんど変わらない。</q></div></article>
+  <article class="pc" style="--rk:var(--c1);--rt:#111"><span class="rel">同期</span><div class="face"><img src="c_03.webp" alt="鈴原 隼" loading="lazy"></div><div class="bd"><h3><small>首席・彩ノ宮</small>鈴原 隼</h3><q>養成所の首席。毎周まったく同じ「型」で走る。話し方はていねいで、ノートの字も乱れない。</q></div></article>
+  <article class="pc" style="--rk:var(--c5);--rt:#111"><span class="rel">同期</span><div class="face"><img src="c_n03.webp" alt="綿貫 陽太" loading="lazy"></div><div class="bd"><h3><small>周防灘</small>綿貫 陽太</h3><q>金色のアフロが目印の同期。いつも笑っていて、スタートだけはなぜか速い。</q></div></article>
+  <article class="pc" style="--rk:var(--c8);--rt:#111"><span class="rel">同期</span><div class="face"><img src="c_17.webp" alt="白石 環" loading="lazy"></div><div class="bd"><h3><small>周防灘</small>白石 環</h3><q>同期のきびしいまとめ役。規則にうるさいが、いちばん仲間のことを見ている。</q></div></article>
+  <article class="pc" style="--rk:var(--c6)"><span class="rel">師匠の旧友</span><div class="face"><img src="c_n01.webp" alt="古賀 源蔵" loading="lazy"></div><div class="bd"><h3><small>彩ノ宮</small>古賀 源蔵</h3><q>世話好きでおしゃべりな大ベテラン。師匠と同じオレンジのスーツで、まんじゅうを配って回る。</q></div></article>
+  <article class="pc" style="--rk:var(--c2)"><span class="rel">食堂</span><div class="face"><img src="c_n34.webp" alt="小森 まり" loading="lazy"></div><div class="bd"><h3><small>彩ノ宮</small>小森 まり</h3><q>明るくて世話焼きのベテラン。控室ではいつも差し入れを配り、若手の相談にも乗る。走りは思いきりのいい逃げ。</q></div></article>
+ </div>
+</div></section>
+
+<section class="sec" id="venues" data-lap="2" style="background:var(--bg2)"><div class="wrap">
+ <div class="lapcard"><b class="bc">LAP 4</b><span>中継先と地元の選手</span></div>
+ <h2 class="h2 dg"><span class="nb">5つのレース場と、</span><span class="nb">養成所の走路。</span></h2>
+ <p class="intro">会場ごとに、走路の広さも、天気も、時間帯もちがう。ぜんぶ架空の会場です。</p>
+ <div class="venues" id="vlist"></div>
+</div></section>
+
+<section class="sec" id="shots" data-lap="1"><div class="wrap">
+ <div class="lapcard"><b class="bc">FINAL LAP</b><span>ゲームの画面</span></div>
+ <h2 class="h2 dg">ゲームの画面</h2>
+ <div class="gal" id="gal" tabindex="0" aria-label="ゲームの画面の一覧"></div>
+</div></section>
+
+<section class="goal" id="cta" data-lap="0">
+ <div class="chk" aria-hidden="true"></div>
+ <div class="bgi"><img src="no2.webp" alt="" loading="lazy"></div>
+ <div class="wrap in">
+  <div class="kings" aria-hidden="true"><figure><img src="c_n52.webp" alt="" loading="lazy"><figcaption><small>去年の覇者</small>氷川 厳</figcaption></figure><figure><img src="c_n55.webp" alt="" loading="lazy"><figcaption><small>40年の王者</small>鬼頭 巌山</figcaption></figure></div>
+  <span class="fin bc">GOAL</span>
+  <h2 class="dg"><span class="nb">賞金王の座は、</span><span class="nb">ひとつだけ。</span></h2>
+  <p>Android と iPhone で、近日配信予定です。配信が始まったら、このページからストアへ進めるようになります。</p>
+  <div class="btns">
+   <span class="store p" aria-disabled="true"><span><small>近日配信</small><b>Google Play</b></span></span>
+   <span class="store" aria-disabled="true"><span><small>近日配信</small><b>App Store</b></span></span>
+  </div>
+ </div>
+</section>
+
+<footer><div class="wrap">
+ <div><b class="dg">めざせ賞金王！ 爆走オート</b><br>主題歌「No Brake」<br>© 2026 焼きぷりんちゃん</div>
+ <ul><li><a href="https://francepan1029-code.github.io/">焼きぷりんちゃんのアプリ</a></li><li><a href="https://docs.google.com/document/d/e/2PACX-1vRIx-I6RASHffhTYH5k54iq57VpJhmVO_Pb4QSiPtFBO7HfhDd_NT4VBhj-UkWgMNOQysCNAZeimKi5/pub">プライバシーポリシー</a></li><li>お問い合わせ：francepan10299@gmail.com</li></ul>
+</div></footer>
+
+<script>
+{
+const V=[
+ {n:'彩ノ宮オート',w:'昼',c:'#2d5d9a',p:0,d:'首都圏の大きな会場。走路がかたく、スピードが出る。'},
+ {n:'赤城野オート',w:'ナイター',c:'#c0453f',p:1,d:'夜は路面が冷えて、タイヤがよく食いつく。'},
+ {n:'遠江浜オート',w:'昼',c:'#1f8a7a',p:2,d:'海からの強い風。直線で追い風にも、向かい風にもなる。'},
+ {n:'筑前坂オート',w:'夕方',c:'#d08a2e',p:3,d:'走路が広く、外からまくりやすい。'},
+ {n:'周防灘オート',w:'昼',c:'#6a5ac0',p:4,d:'雨が多い会場。ぬれた走路はとてもすべりやすい。'},
+ {n:'養成所 練習走路',w:'朝',c:'#4582d2',p:5,d:'森の中の訓練学校。物語の最初の一戦、卒業記念レースの舞台。'}];
+const G=[['s_menu2','メニュー'],['s_res00','レースの結果'],['s_story5','ストーリー'],['s_talk','トークルーム'],['s_gacha','ガチャ'],['s_leg','伝説の選手'],['s_garage','マシンの整備'],['s_rider','出走の準備'],['s_fbol','オンライン対戦'],['s_roster','選手の育成']];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const bug=$('bug');addEventListener('scroll',()=>bug.classList.toggle('on',scrollY>30),{passive:true});
+/* 速さの 線 */
+if(!reduce){let h='',s=11;const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<14;i++)h+=`<i style="top:${(6+r()*88).toFixed(1)}%;animation-duration:${(.7+r()*1.1).toFixed(2)}s;animation-delay:-${(r()*2).toFixed(2)}s;opacity:${(.25+r()*.5).toFixed(2)}"></i>`;$('speed').innerHTML=h}
+/* 電光掲示板 */
+const L=['本日の <b>彩ノ宮オート</b> 優勝戦 10周','<b>赤城野オート</b> ナイター開催','<b>遠江浜オート</b> 風 強め','<b>筑前坂オート</b> 夕方の開催','<b>周防灘オート</b> 雨のち くもり','全国 賞金ランキング 公開中'];
+const one=L.map(t=>`<span>${t}</span>`).join('');$('led').innerHTML=one+one;
+/* のこり周回：見ている 区切りで 減る。いちばん下で ゴール */
+{const lb=$('lapb'),ln=$('lapN');let last=null;const secs=[...document.querySelectorAll('[data-lap]')];
+ const set=v=>{if(v===last)return;last=v;if(v===0){lb.classList.add('goal');lb.querySelector('span').textContent='';ln.textContent='GOAL';lb.lastElementChild.previousElementSibling&&0}else{lb.classList.remove('goal');lb.firstElementChild.textContent='のこり';ln.textContent=v}ln.classList.remove('flip');void ln.offsetWidth;ln.classList.add('flip')};
+ const upd=()=>{const y=innerHeight*.45;let v=5;for(const s of secs){if(s.getBoundingClientRect().top<y)v=+s.dataset.lap}set(v)};
+ addEventListener('scroll',upd,{passive:true});upd()}
+/* 会場 */
+const LOC={"彩ノ宮オート": [["相馬 悠", "08", "A級"], ["成瀬 一颯", "38", "A級"], ["九条 雅", "47", "S級"], ["榊 一徹", "55", "SG常連"], ["篠原 美月", "w01", "B級"], ["藤咲 のあ", "w06", "SG常連"]], "赤城野オート": [["三浦 颯太", "04", "B級"], ["北村 蓮", "24", "A級"], ["角田 剛士", "n05", "A級"]], "遠江浜オート": [["皆川 陸", "05", "B級"], ["神楽坂 新", "35", "A級"], ["白銀 流", "n02", "S級"], ["佐倉 結菜", "w09", "B級"]], "筑前坂オート": [["早乙女 楓", "22", "B級"], ["鬼塚 烈", "31", "A級"], ["栗山 丈太", "n04", "B級"], ["霧島 朔", "n37", "S級"], ["久我 彩花", "w04", "S級"]], "周防灘オート": [["荒波 疾風", "n48", "S級"], ["巌流 岳人", "64", "SG常連"], ["氷堂 雪乃", "w23", "S級"], ["村雨 拳", "27", "A級"], ["真柴 航", "07", "B級"]]};
+$('vlist').innerHTML=V.map(v=>`<article class="vn" style="--vc:${v.c}"><div class="pano" role="img" aria-label="${esc(v.n)}の空"><div class="pt" style="--pd:-${v.p*3+2}s;--pi:url(pm${v.p}.webp);--ar:${v.p<5?5.968:16};--du:${v.p<5?24:64}s"></div></div><div class="bd"><h3 class="dg">${esc(v.n)}<span>${v.w}</span></h3><p>${esc(v.d)}</p></div>${LOC[v.n]?`<div class="loc"><span class="ll">地元の選手</span>${LOC[v.n].map(x=>`<figure><img src="f_${x[1]}.webp" alt="" width="40" height="40" decoding="async"><figcaption><b>${esc(x[0])}</b>${esc(x[2])}</figcaption></figure>`).join('')}</div>`:''}</article>`).join('');
+/* 画面 */
+$('gal').innerHTML=G.map(([f,c])=>`<figure><img src="${f}.webp" alt="${c}の画面" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
+
+/* 実況：ほかの 声も 順に 流す */
+{const T=['内から差したーッ！','外から、まくったーッ！','さあ、のこり2周！','並んだ、並んだ！','最終周に入った！','逃げ切るか、とどくか！','1着でゴールイン！'];const tb=$('telB');let i=0;
+ const fit=()=>{tb.style.fontSize='';const w=tb.parentElement.clientWidth-tb.previousElementSibling.offsetWidth;let f=parseFloat(getComputedStyle(tb).fontSize);for(let k=0;k<12&&tb.scrollWidth>w&&f>12;k++){f-=1;tb.style.fontSize=f+'px'}};
+ if(!reduce)setInterval(()=>{if(document.hidden||document.documentElement.classList.contains('hold'))return;i=(i+1)%T.length;tb.textContent=T[i];fit();tb.classList.remove('sw');void tb.offsetWidth;tb.classList.add('sw')},2800);addEventListener('resize',fit)}
+/* 画像：下の 分も 先に 読んでおく（出るのを 早く） */
+{const pre=()=>{const u=new Set();document.querySelectorAll('img[loading="lazy"]').forEach(m=>{m.loading='eager'});Object.values(LOC).flat().forEach(x=>u.add('f_'+x[1]+'.webp'));V.forEach(v=>u.add('pm'+v.p+'.webp'));u.forEach(s=>{const m=new Image();m.decoding='async';m.src=s})};
+ if(document.readyState==='complete')setTimeout(pre,200);else addEventListener('load',()=>setTimeout(pre,200))}
+/* 動き：見えた ところから 動かす・上の 線 */
+{document.documentElement.classList.add('js');
+ const pg=document.querySelector('.prog');const up=()=>{const h=document.documentElement.scrollHeight-innerHeight;pg.style.setProperty('--pg',h>0?Math.min(1,scrollY/h).toFixed(4):0)};addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up();
+ const els=[...document.querySelectorAll('.sec .wrap,.play,.pc,.me,.vn,.goal')];
+ [...document.querySelectorAll('.pc')].forEach((e,i)=>e.style.setProperty('--d',(i%2*.12)+'s'));
+ if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'))}
+ else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px 6% 0px',threshold:.01});els.forEach(e=>io.observe(e))}
+ setTimeout(()=>els.forEach(e=>{const r=e.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)e.classList.add('in')}),2500)}
+/* 主題歌 */
+{const a=$('bgm'),q=$('bgmQ'),b=$('snd');a.volume=.55;
+ const ui=()=>{const on=!a.paused;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'主題歌「No Brake」を止める':'主題歌「No Brake」を流す');$('sndOn').style.display=on?'':'none';$('sndOff').style.display=on?'none':''};
+ const play=()=>{a.play().then(ui).catch(ui)};a.addEventListener('play',ui);a.addEventListener('pause',ui);
+ const close=()=>{q.hidden=true;b.hidden=false;document.documentElement.classList.remove('hold');ui()};
+ q.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+ $('bgmY').onclick=()=>{close();play()};$('bgmN').onclick=close;b.onclick=()=>{if(a.paused)play();else a.pause()};
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&!a.paused){a.pause();a.dataset.r=1}else if(!document.hidden&&a.dataset.r){delete a.dataset.r;play()}});ui()}
+}
+</script>
+</body>
+</html>
