@@ -77,7 +77,7 @@ body.fever #sky .rp{border-color:rgba(255,93,143,.35)}
 .bub .nm{position:absolute;top:-13px;left:16px;font-size:12.5px;font-weight:800;color:#fff;background:var(--u3);padding:2px 13px;border-radius:999px}
 .bub p{margin:0;font-size:15.5px;font-weight:700;line-height:1.7;word-break:auto-phrase;line-break:strict}
 .tw{position:relative;display:block}.tw .gh{visibility:hidden}.tw .t{position:absolute;left:0;top:0;right:0}
-.bub .cur{display:inline-block;width:2px;height:1.05em;background:#a77bff;vertical-align:-2px;margin-left:2px;animation:bl 1s steps(1) infinite}
+/* カーソルは 幅0（文字の 並びを 動かさない） */.cur{position:relative;display:inline;--cc:#a77bff}.cur::after{content:"";position:absolute;left:1px;bottom:-.2em;width:2px;height:1.1em;background:var(--cc);animation:bl 1s steps(1) infinite}.rest{visibility:hidden}
 @keyframes bl{50%{opacity:0}}
 .acts{display:flex;flex-wrap:nowrap;gap:7px;margin-top:11px;height:46px}.acts>*{height:100%}
 .chip{flex:1 1 0;min-width:0;min-height:0;padding:4px 8px;border-radius:14px;border:0;font-weight:800;font-size:13.5px;line-height:1.25;white-space:normal;word-break:keep-all;color:#fff;background:var(--c,var(--blue));box-shadow:0 4px 0 rgba(0,0,0,.25);transition:transform .12s}
@@ -97,7 +97,7 @@ body.fever #sky .rp{border-color:rgba(255,93,143,.35)}
 .say .av{flex:none;width:50px;height:50px}
 .say .av img{width:100%;height:100%;object-fit:contain}
 .say .sb{position:relative;flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:18px 18px 18px 6px;padding:9px 13px;font-size:14px;font-weight:700;line-height:1.6;word-break:auto-phrase;line-break:strict;}
-.say .sb .cur{background:var(--cyan)}
+.say .sb .cur{--cc:var(--cyan)}
 h2{margin:0 0 6px;font-size:clamp(25px,7.2vw,32px);line-height:1.3;font-weight:800;letter-spacing:.01em;text-wrap:balance}
 h2 .k{display:inline-block;background:var(--g,var(--u1));-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{margin:0 0 20px;color:var(--sub);font-size:14.5px}
@@ -331,10 +331,12 @@ var you=function(){return ME.name?ME.name+'さん':'きみ'};
 /* 文字を 1文字ずつ 出す */
 /* 枠の 大きさは 先に 決める：いちばん長い 文（ghost）を 見えない 文字で 置いてから、その上に 1文字ずつ 出す */
 function reserve(el,ghost){el.innerHTML='<span class="tw"><span class="gh"></span><span class="t"></span></span>';el.querySelector('.gh').textContent=ghost}
-function typeInto(el,text,done,ghost){if(!el.querySelector('.tw'))reserve(el,ghost||text);var i=0,t=el.querySelector('.t');t.innerHTML='';t.style.color='';var tx=document.createElement('span');t.appendChild(tx);var cu=document.createElement('span');cu.className='cur';t.appendChild(cu);
- if(RM){tx.textContent=text;cu.remove();done&&done();return}
- var tick=function(){i++;tx.textContent=text.slice(0,i);if(el.closest('.bub')||el.hasAttribute('data-say'))babble(text[i-1],i);if(i<text.length)setTimeout(tick,text[i-1]==='。'||text[i-1]==='！'||text[i-1]==='？'?240:48);else{setTimeout(function(){cu.remove()},600);done&&done()}};tick()}
-
+function typeInto(el,text,done,ghost){if(!el.querySelector('.tw'))reserve(el,ghost||text);var tok=el._tok=(el._tok||0)+1;VOICE=el;var i=0,t=el.querySelector('.t');t.innerHTML='';t.style.color='';
+ /* 打つ前から 全文を 置いておき（まだの 部分は 見えない）、行の 折り返しが 途中で 変わらない ように する */
+ var tx=document.createElement('span'),cu=document.createElement('span'),rs=document.createElement('span');cu.className='cur';rs.className='rest';rs.textContent=text;t.appendChild(tx);t.appendChild(cu);t.appendChild(rs);
+ if(RM){tx.textContent=text;rs.textContent='';cu.remove();done&&done();return}
+ var tick=function(){if(el._tok!==tok)return;i++;tx.textContent=text.slice(0,i);rs.textContent=text.slice(i);if(VOICE===el&&(el.closest('.bub')||el.hasAttribute('data-say')))babble(text[i-1],i);if(i<text.length)setTimeout(tick,text[i-1]==='。'||text[i-1]==='！'||text[i-1]==='？'?240:48);else{setTimeout(function(){if(el._tok===tok)cu.remove()},600);done&&done()}};tick()}
+var VOICE=null,QUIET=0;
 /* ヒーローの 会話 */
 var heroTx=$('#heroTx'),acts=$('#heroActs'),nx=$('#heroNx');
 /* 表情は 全部 先に 重ねて 読みこんでおき、切りかえは うすく 入れかえるだけ（画像の 読みなおしで カクつかない） */
@@ -359,7 +361,7 @@ function react(){try{reReserve()}catch(e){}
   line('wink',HL.g,function(){
    choices([{t:'案内して！',color:'#a77bff',n:60,go:function(){unlock()}}])})})})}
 /* 会話が 終わるまで 下の 中身は 見せない（場所は 取ったまま 見えなくするので、ページの 長さは 変わらない） */
-function unlock(){if(!document.body.classList.contains('locked'))return;fillS2();try{reReserve()}catch(e){}document.body.classList.remove('locked');document.documentElement.classList.remove('lk');$('#skipAll').hidden=true;
+function unlock(){if(!document.body.classList.contains('locked'))return;fillS2();try{reReserve()}catch(e){}document.body.classList.remove('locked');document.documentElement.classList.remove('lk');$('#skipAll').hidden=true;VOICE=null;
  document.querySelectorAll('.rv:not(.on),[data-say]').forEach(function(el){io.unobserve(el);io.observe(el)});
  setTimeout(function(){$('#s1').scrollIntoView({behavior:RM?'auto':'smooth'})},60)}
 $('#skipAll').onclick=function(){unlock()};
@@ -447,7 +449,7 @@ newQ();hud();
    ・音は ブラウザの きまりで、画面を さわった あとから 鳴る。右上の ボタンで 消せる */
 var VOW={};('あかさたなはまやらわがざだばぱゃぁアカサタナハマヤラワガザダバパャァ').split('').forEach(function(c){VOW[c]=0});('いきしちにひみりぎじぢびぴぃイキシチニヒミリギジヂビピィ').split('').forEach(function(c){VOW[c]=1});('うくすつぬふむゆるぐずづぶぷゅぅっウクスツヌフムユルグズヅブプュゥッ').split('').forEach(function(c){VOW[c]=2});('えけせてねへめれげぜでべぺぇエケセテネヘメレゲゼデベペェ').split('').forEach(function(c){VOW[c]=3});('おこそとのほもよろをごぞどぼぽょぉんオコソトノホモヨロヲゴゾドボポョォン').split('').forEach(function(c){VOW[c]=4});
 var VF=[[780,1220],[320,2300],[340,900],[520,1900],[460,820]],SND=true;
-function babble(ch,i){if(!SND||!AC||AC.state!=='running'||!ch||/[\s、。！？!?…（）「」・ー〜]/.test(ch))return;if(i%2===0&&VOW[ch]===undefined)return;
+function babble(ch,i){if(performance.now()<QUIET||!SND||!AC||AC.state!=='running'||!ch||/[\s、。！？!?…（）「」・ー〜]/.test(ch))return;if(i%2===0&&VOW[ch]===undefined)return;
  try{var v=VOW[ch];if(v===undefined)v=i%5;var t=AC.currentTime,base=430*(1+((i*37)%7-3)*.035);
   var o=AC.createOscillator(),g=AC.createGain(),f1=AC.createBiquadFilter(),f2=AC.createBiquadFilter(),mix=AC.createGain();
   o.type='square';o.frequency.setValueAtTime(base*1.12,t);o.frequency.exponentialRampToValueAtTime(base,t+.05);
@@ -457,7 +459,7 @@ function babble(ch,i){if(!SND||!AC||AC.state!=='running'||!ch||/[\s、。！？!
 function audioOn(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}}
 
 /* 弦を はじく 音（押したときだけ 鳴る） */
-function pluck(m){if(!SND)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();var f=440*Math.pow(2,(m-69)/12),t=AC.currentTime,sr=AC.sampleRate,n=Math.round(sr/f),len=Math.floor(sr*1.4),buf=AC.createBuffer(1,len,sr),d=buf.getChannelData(0),r=new Float32Array(n);for(var i=0;i<n;i++)r[i]=Math.random()*2-1;var p=0;for(var j=0;j<len;j++){var a=r[p],c=r[(p+1)%n];r[p]=(a+c)*.4985;d[j]=a;p=(p+1)%n}var s=AC.createBufferSource(),g=AC.createGain();s.buffer=buf;g.gain.setValueAtTime(.32,t);g.gain.exponentialRampToValueAtTime(.001,t+1.3);s.connect(g);g.connect(AC.destination);s.start(t)}catch(e){}}
+function pluck(m){if(!SND)return;QUIET=performance.now()+600;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();var f=440*Math.pow(2,(m-69)/12),t=AC.currentTime,sr=AC.sampleRate,n=Math.round(sr/f),len=Math.floor(sr*1.4),buf=AC.createBuffer(1,len,sr),d=buf.getChannelData(0),r=new Float32Array(n);for(var i=0;i<n;i++)r[i]=Math.random()*2-1;var p=0;for(var j=0;j<len;j++){var a=r[p],c=r[(p+1)%n];r[p]=(a+c)*.4985;d[j]=a;p=(p+1)%n}var s=AC.createBufferSource(),g=AC.createGain();s.buffer=buf;g.gain.setValueAtTime(.32,t);g.gain.exponentialRampToValueAtTime(.001,t+1.3);s.connect(g);g.connect(AC.destination);s.start(t)}catch(e){}}
 
 /* はじまり */
 /* はじまり：「ピッコと はなす」を 押すと 声が 出せる ように なり、会話が 始まる */
