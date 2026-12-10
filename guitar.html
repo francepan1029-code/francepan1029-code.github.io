@@ -208,6 +208,8 @@ footer{text-align:center;color:var(--dim);font-size:11px;padding:10px 0 calc(24p
 /* 会話中は 画面を 動かさない（スクロールしない） */
 html.lk,html.lk body{overflow:hidden;height:100%;overscroll-behavior:none}html.lk body{touch-action:none}
 #s2body>.hid{display:none}
+/* XやLINEなどアプリの中のブラウザ：下に そのアプリの操作バーが 重なるので、会話の箱を 上にずらす */
+html.inapp .hero{padding-bottom:calc(22px + 110px)}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
 .rv.on{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
@@ -309,6 +311,7 @@ html.lk,html.lk body{overflow:hidden;height:100%;overscroll-behavior:none}html.l
 </div>
 
 <script>
+if(/Twitter|TwitterAndroid|FBAN|FBAV|Instagram|Line\/|TikTok|musical_ly|Bytedance/i.test(navigator.userAgent))document.documentElement.classList.add('inapp');
 document.documentElement.classList.add('lk');try{history.scrollRestoration='manual'}catch(e){}window.scrollTo(0,0);
 (function(){
 var P={normal:'guitar-p_normal.webp?v=1',joy:'guitar-p_joy.webp?v=1',sad:'guitar-p_sad.webp?v=1',think:'guitar-p_think.webp?v=1',surprise:'guitar-p_surprise.webp?v=1',wink:'guitar-p_wink.webp?v=1',fire:'guitar-p_fire.webp?v=1',love:'guitar-p_love.webp?v=1',proud:'guitar-p_proud.webp?v=1',cheer:'guitar-p_cheer.webp?v=1',wave:'guitar-p_wave.webp?v=1'};
