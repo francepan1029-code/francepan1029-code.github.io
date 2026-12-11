@@ -375,4 +375,32 @@ document.addEventListener('copy',function(e){try{e.clipboardData.setData('text/p
 <script src="fx.js" defer></script>
 
 
+<style>
+/* しまり調整：線を黒でくっきり、色を濃く、すき間をつめる、上下を黒でそろえる */
+:root{--ep:#b77796;--eg:#2e2b31}
+/* 文字：全部を明朝とすっきりした書体の2種類にそろえる */
+.sb,.ct h2,.more,.dbtn,.dpop{font-family:"Noto Serif JP","Noto Serif CJK JP",serif;font-weight:700;letter-spacing:.02em}
+.mq{font-family:"Noto Serif JP","Noto Serif CJK JP",serif;font-weight:500;letter-spacing:.12em}
+/* 見出し：下に黒の細線、すき間をつめる */
+.hero{padding-bottom:18px;box-shadow:0 1px 0 #1c1a1e;z-index:2}
+.by::before{font-size:23px}
+/* ハートの場所を少し低く */
+.pdiv{margin:14px 0 22px;height:18px}
+#hrt{height:70px}
+/* 一覧のわく：濃い色で細め、角は四角 */
+.win{border-width:5px;padding:20px 8px 10px;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4px #1c1a1e,0 8px 18px rgba(28,26,30,.22)}
+#neko,#shiro{top:-28px}
+.bow{top:-19px}
+/* カード：細い黒線、角は四角、間をつめる */
+.win{gap:6px}
+.app{border:1px solid #1c1a1e;border-radius:0;box-shadow:3px 3px 0 #e7d3de}
+.ic{border-radius:10px}
+.more{border-radius:0}
+.sb{border-radius:0}
+.sb.off{border-color:#bdb9c0}
+/* 下：黒い帯で上とそろえる */
+.ct{border-color:#1c1a1e;outline-color:#1c1a1e;border-radius:0}
+.ft{margin:18px calc(-1*max(16px,env(safe-area-inset-left,0px))) 0;padding:16px 0 calc(16px + env(safe-area-inset-bottom,0px));background:#1c1a1e;color:#e7c5d6;opacity:1;letter-spacing:.12em}
+body{padding-bottom:0}
+</style>
 </body></html>
