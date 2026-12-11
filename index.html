@@ -484,7 +484,7 @@ a.sb:active,.more:active{transform:translate(1px,1px);filter:brightness(.9)}
 <p class="tt" id="snd-tt"><span class="nb">音楽、</span><span class="nb">ながしてもいい？</span></p>
 <div class="ab"><button class="sn" type="button" id="snd-no">だめ</button><button class="sy" type="button" id="snd-go">はい<svg class="hs" viewBox="0 0 9 8" aria-hidden="true"><rect x="1" y="0" width="1.02" height="1.02"/><rect x="2" y="0" width="1.02" height="1.02"/><rect x="6" y="0" width="1.02" height="1.02"/><rect x="7" y="0" width="1.02" height="1.02"/><rect x="0" y="1" width="1.02" height="1.02"/><rect x="1" y="1" width="1.02" height="1.02"/><rect x="2" y="1" width="1.02" height="1.02"/><rect x="3" y="1" width="1.02" height="1.02"/><rect x="5" y="1" width="1.02" height="1.02"/><rect x="6" y="1" width="1.02" height="1.02"/><rect x="7" y="1" width="1.02" height="1.02"/><rect x="8" y="1" width="1.02" height="1.02"/><rect x="0" y="2" width="1.02" height="1.02"/><rect x="1" y="2" width="1.02" height="1.02"/><rect x="2" y="2" width="1.02" height="1.02"/><rect x="3" y="2" width="1.02" height="1.02"/><rect x="4" y="2" width="1.02" height="1.02"/><rect x="5" y="2" width="1.02" height="1.02"/><rect x="6" y="2" width="1.02" height="1.02"/><rect x="7" y="2" width="1.02" height="1.02"/><rect x="8" y="2" width="1.02" height="1.02"/><rect x="0" y="3" width="1.02" height="1.02"/><rect x="1" y="3" width="1.02" height="1.02"/><rect x="2" y="3" width="1.02" height="1.02"/><rect x="3" y="3" width="1.02" height="1.02"/><rect x="4" y="3" width="1.02" height="1.02"/><rect x="5" y="3" width="1.02" height="1.02"/><rect x="6" y="3" width="1.02" height="1.02"/><rect x="7" y="3" width="1.02" height="1.02"/><rect x="8" y="3" width="1.02" height="1.02"/><rect x="1" y="4" width="1.02" height="1.02"/><rect x="2" y="4" width="1.02" height="1.02"/><rect x="3" y="4" width="1.02" height="1.02"/><rect x="4" y="4" width="1.02" height="1.02"/><rect x="5" y="4" width="1.02" height="1.02"/><rect x="6" y="4" width="1.02" height="1.02"/><rect x="7" y="4" width="1.02" height="1.02"/><rect x="2" y="5" width="1.02" height="1.02"/><rect x="3" y="5" width="1.02" height="1.02"/><rect x="4" y="5" width="1.02" height="1.02"/><rect x="5" y="5" width="1.02" height="1.02"/><rect x="6" y="5" width="1.02" height="1.02"/><rect x="3" y="6" width="1.02" height="1.02"/><rect x="4" y="6" width="1.02" height="1.02"/><rect x="5" y="6" width="1.02" height="1.02"/><rect x="4" y="7" width="1.02" height="1.02"/></svg></button></div>
 </div></div>
-<audio id="snd-bgm" src="にゃんぷ.mp3" loop preload="none"></audio>
+<audio id="snd-bgm" loop preload="none"></audio>
 <script>
 (function(){var d=document.getElementById('snd-ask'),a=document.getElementById('snd-bgm');if(!d||!a)return;
 var on=false;a.volume=.5;
@@ -494,7 +494,10 @@ document.getElementById('snd-go').addEventListener('click',function(){on=true;pl
 document.getElementById('snd-no').addEventListener('click',function(){on=false;close()});
 // ほかのタブに切りかえたら止めて、もどったら続きから
 document.addEventListener('visibilitychange',function(){if(!on)return;if(document.hidden)a.pause();else play()});
-d.hidden=false;document.documentElement.style.overflow='hidden';requestAnimationFrame(function(){d.classList.add('show')});
+// 曲のファイルがサイトにあるときだけ、お知らせを出す（なければ何も出さない）
+function show(src){a.src=src;d.hidden=false;document.documentElement.style.overflow='hidden';requestAnimationFrame(function(){d.classList.add('show')})}
+var list=['にゃんぷ (1).mp3','にゃんぷ.mp3','nyanpu.mp3'];
+(function next(i){if(i>=list.length||!window.fetch)return;fetch(encodeURI(list[i]),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)show(encodeURI(list[i]));else next(i+1)},function(){next(i+1)})})(0);
 })();
 </script>
 </body></html>
