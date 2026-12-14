@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbf6ec">
+<title>なにができるか鍋</title>
+<meta name="description" content="3Dの具材を鍋に入れて煮こむと、何かができあがる。500種類の鍋をあつめるゲーム。ブラウザですぐに遊べます。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="なにができるか鍋">
+<meta property="og:description" content="具材を入れて、煮こむだけ。500種類の鍋をあつめよう。ブラウザですぐに遊べます。">
+<meta property="og:url" content="https://francepan1029-code.github.io/nabe/">
+<meta property="og:image" content="https://francepan1029-code.github.io/nabe/img/feature.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<style>
+@font-face{font-family:'Kaisei Decol';font-style:normal;font-display:swap;font-weight:400;src:url(play/fonts/kaisei-400.woff2) format('woff2')}
+@font-face{font-family:'Kaisei Decol';font-style:normal;font-display:swap;font-weight:700;src:url(play/fonts/kaisei-700.woff2) format('woff2')}
+@font-face{font-family:'Zen Kurenaido';font-style:normal;font-display:swap;font-weight:400;src:url(play/fonts/kurenaido-400.woff2) format('woff2')}
+:root{--bg:#fbf6ec;--card:#fffdf8;--ink:#5b4636;--sub:#8a7564;--coral:#e8836b;--mint:#9cc9a8;--line:#5b4636;--soft:#f3e9d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#fbf6ec}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Zen Kurenaido','Hiragino Maru Gothic ProN','Yu Gothic',sans-serif;font-size:17px;line-height:1.8;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px;overflow-x:hidden}
+.w{max-width:960px;margin:0 auto}
+h1,h2{font-family:'Kaisei Decol','Zen Kurenaido',serif;font-weight:700;margin:0;line-height:1.35;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0}
+.top a{font-size:14px;color:var(--sub);text-decoration:none;border-bottom:2px dashed #d9c9ae}
+.top .who{display:flex;align-items:center;gap:8px;border:0;color:var(--ink);font-size:15px}
+.top .who img{width:32px;height:32px;border-radius:9px;border:2px solid var(--line)}
+
+/* ヒーロー */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center;padding:20px 0 36px}
+.hero h1{font-size:clamp(30px,9vw,52px);color:var(--coral);letter-spacing:.02em;white-space:nowrap}
+.hero h1 b{color:var(--ink)}
+.lead{margin-top:14px;font-size:clamp(17px,4.4vw,20px)}
+.cta{margin-top:24px;display:flex;flex-direction:column;gap:12px;max-width:420px}
+.btn{display:block;text-align:center;text-decoration:none;font-family:'Kaisei Decol',serif;font-weight:700;font-size:21px;padding:15px 18px;border:2px solid var(--line);
+  border-radius:14px 10px 15px 9px;background:var(--coral);color:#fff;transition:transform .15s}
+.btn:active{transform:translateY(2px)}
+.btn small{display:block;font-family:'Zen Kurenaido',sans-serif;font-weight:400;font-size:13px;opacity:.95;margin-top:2px}
+.stores{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.st{border:2px solid var(--line);border-radius:10px 14px 9px 13px;background:var(--card);padding:8px 10px;text-align:center;font-size:15px;line-height:1.35;color:var(--sub);cursor:default}
+.st b{display:block;color:var(--ink);font-size:16px}
+.heroimg{position:relative}
+.heroimg img{width:100%;height:auto;display:block;border:2px solid var(--line);border-radius:18px 12px 20px 11px;background:var(--card)}
+
+/* 数字 */
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 8px}
+.nums div{background:var(--card);border:2px solid var(--line);border-radius:12px 9px 13px 10px;padding:12px 6px;text-align:center}
+.nums b{font-family:'Kaisei Decol',serif;font-size:clamp(30px,8vw,42px);color:var(--coral);line-height:1.1;display:block}
+.nums span{font-size:14px}
+
+section{padding:36px 0 4px}
+h2{font-size:clamp(25px,6.4vw,34px)}
+.sec-sub{margin-top:6px;color:var(--sub);font-size:16px}
+
+/* 画面写真 */
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.shot figure{margin:0}
+.shot img{width:100%;height:auto;display:block;border:2px solid var(--line);border-radius:18px 12px 19px 13px;background:var(--card)}
+.shot figcaption{margin-top:10px;font-size:15.5px;line-height:1.6}
+.shot figcaption b{display:block;font-family:'Kaisei Decol',serif;font-size:18px;margin-bottom:2px}
+
+/* あそびかた */
+.steps{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;background:var(--card);border:2px solid var(--line);border-radius:14px 10px 15px 9px;padding:14px 16px}
+.steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--mint);border:2px solid var(--line);display:grid;place-items:center;font-family:'Kaisei Decol',serif;font-weight:700;font-size:21px}
+.steps b{font-family:'Kaisei Decol',serif;font-size:19px;display:block;line-height:1.5}
+
+/* 注意 */
+.note{margin-top:34px;background:var(--soft);border:2px dashed #cdb892;border-radius:14px;padding:16px 18px;font-size:16px}
+.note b{font-family:'Kaisei Decol',serif}
+.note ul{margin:8px 0 0;padding-left:1.2em}
+.note li{margin:2px 0}
+
+.end{margin-top:38px;text-align:center}
+.end .btn{display:inline-block;min-width:min(100%,340px)}
+.foot{margin-top:34px;text-align:center;font-size:14px;color:var(--sub)}
+.foot a{color:var(--sub)}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;gap:20px;padding-top:6px}
+  .heroimg{order:2}
+  .shots{grid-template-columns:1fr;gap:22px;max-width:360px;margin-left:auto;margin-right:auto}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="w">
+  <header class="top">
+    <a class="who" href="https://francepan1029-code.github.io/"><img src="img/icon.png" alt=""><span>焼きぷりんちゃんのアプリ</span></a>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>なにができるか<b>鍋</b></h1>
+      <p class="lead">具材を入れて、煮こむだけ。<br>何ができるかは、できてからのお楽しみ。</p>
+      <div class="cta">
+        <a class="btn" href="play/">ブラウザで遊ぶ<small>インストールなし・そのまま始まります</small></a>
+        <div class="stores" aria-label="アプリ版">
+          <div class="st"><b>Google Play</b>じゅんび中</div>
+          <div class="st"><b>App Store</b>じゅんび中</div>
+        </div>
+      </div>
+    </div>
+    <div class="heroimg"><img src="img/feature.png" width="1024" height="500" alt="なにができるか鍋のタイトル画面。鍋の上に、えび・たいやき・あひるなどの具材が浮かんでいる"></div>
+  </div>
+
+  <div class="nums">
+    <div><b>53</b><span>種類の具材</span></div>
+    <div><b>8</b><span>種類のスープ</span></div>
+    <div><b>500</b><span>種類の鍋</span></div>
+  </div>
+
+  <section>
+    <h2>3Dの具材で、鍋をつくる</h2>
+    <p class="sec-sub">本物の鍋料理から、ありえない闇鍋まで。</p>
+    <div class="shots">
+      <div class="shot"><figure><img src="img/s1.jpg" width="780" height="1688" alt="ホーム画面。はじめる・コレクションのボタン" loading="lazy"><figcaption><b>はじめは12種類</b>新しい鍋をつくるたびに、つぎの具材が使えるようになります。</figcaption></figure></div>
+      <div class="shot"><figure><img src="img/s2.jpg" width="780" height="1688" alt="鍋に具材を入れている画面" loading="lazy"><figcaption><b>好きなだけ入れる</b>お客さんの注文どおりにつくると、★がもらえます。</figcaption></figure></div>
+      <div class="shot"><figure><img src="img/s3.jpg" width="780" height="1688" alt="できあがった鍋の画面。名前と説明と写真" loading="lazy"><figcaption><b>できた鍋は写真つきで残る</b>めずらしい鍋は、特別な演出でお知らせ。</figcaption></figure></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>あそびかた</h2>
+    <ol class="steps">
+      <li><div><b>具材とスープをえらぶ</b>鍋の下の一覧から、入れたい具材をタップ。いちどに入れられるのは10こまでです。</div></li>
+      <li><div><b>「お出しする！」をおす</b>煮こむと、なにかができあがります。つくった鍋の名前と説明が出ます。</div></li>
+      <li><div><b>コレクションに集める</b>つくった鍋は図鑑に残ります。★をつかうと、まだの鍋の作り方のヒントが見られます。</div></li>
+    </ol>
+  </section>
+
+  <div class="note">
+    <b>ブラウザで遊ぶときのこと</b>
+    <ul>
+      <li>記録は、遊んだブラウザの中に自動で保存されます。</li>
+      <li>スマホとパソコンなど、ブラウザがちがうと記録は引きつがれません。</li>
+      <li>ブラウザの閲覧データを消すと、記録も消えます。</li>
+    </ul>
+  </div>
+
+  <div class="end"><a class="btn" href="play/">ブラウザで遊ぶ</a></div>
+
+  <p class="foot"><a href="https://francepan1029-code.github.io/">焼きぷりんちゃんのほかのアプリを見る</a></p>
+</div>
+</body>
+</html>
