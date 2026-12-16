@@ -45,6 +45,8 @@ a{color:inherit}
 .stores{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .st{border:2px solid var(--line);border-radius:10px 14px 9px 13px;background:var(--card);padding:8px 10px;text-align:center;font-size:15px;line-height:1.35;color:var(--sub);cursor:default}
 .st b{display:block;color:var(--ink);font-size:16px}
+.st-live{color:var(--ink);background:var(--mint);text-decoration:none;cursor:pointer}
+.st-live:hover,.st-live:focus-visible{box-shadow:0 2px 0 var(--line);text-decoration:underline}
 .heroimg{position:relative}
 .heroimg img{width:100%;height:auto;display:block;border:2px solid var(--line);border-radius:18px 12px 20px 11px;background:var(--card)}
 
@@ -103,7 +105,7 @@ h2{font-size:clamp(25px,6.4vw,34px)}
       <div class="cta">
         <a class="btn" href="play/">ブラウザで遊ぶ<small>インストールなし・そのまま始まります</small></a>
         <div class="stores" aria-label="アプリ版">
-          <div class="st"><b>Google Play</b>じゅんび中</div>
+          <a class="st st-live" href="https://play.google.com/store/apps/details?id=com.yakipurin.nabe" aria-label="なにができるか鍋をGoogle Playで見る"><b>Google Play</b>ダウンロード</a>
           <div class="st"><b>App Store</b>じゅんび中</div>
         </div>
       </div>
