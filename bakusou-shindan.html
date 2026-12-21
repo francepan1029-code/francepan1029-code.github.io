@@ -459,7 +459,7 @@ function result(fx){
  wb(app);
  /* Xのアプリを直接開く。アプリがないときは、Xのウェブの投稿画面へ */
  const xb=document.getElementById('xb');if(xb)xb.onclick=e=>{const ua=navigator.userAgent,msg=text+'\n'+rurl;
-  if(/Android/i.test(ua)){e.preventDefault();location.href='intent://post?message='+encodeURIComponent(msg)+'#Intent;scheme=twitter;package=com.twitter.android;S.browser_fallback_url='+encodeURIComponent(xurl)+';end';return}
+  if(/Android/i.test(ua)){e.preventDefault();location.href='intent:#Intent;action=android.intent.action.SEND;type=text/plain;package=com.twitter.android;S.android.intent.extra.TEXT='+encodeURIComponent(msg)+';S.browser_fallback_url='+encodeURIComponent(xurl)+';end';return}
   if(/iPhone|iPad|iPod/i.test(ua)){e.preventDefault();const t=setTimeout(()=>{if(!document.hidden)location.href=xurl},1500);
    document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(t)},{once:true});location.href='twitter://post?message='+encodeURIComponent(msg)}};
  const sh=document.getElementById('sh');if(sh)sh.onclick=async()=>{try{await navigator.share({title:'爆走オート16タイプ診断',text,url:rurl})}catch(e){if(e&&e.name!=='AbortError')location.href=xurl}};
