@@ -431,7 +431,7 @@ function result(fx){
  const {code,pct}=score(),r=R[code],pr=PAIR[code],rp=R[pr],st=stOf(code),run=runOf(code),RN=RUN[run];
  const m1=MOD[code[1]],m2=MOD[code[2]],ss=stats(pct),top3=[...ss].sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
  try{localStorage.setItem('bkShindan',code)}catch(e){}
- const text=`爆走オート16タイプ診断の結果は「${NAME[code]}」タイプ！\n似ている選手は ${r.n}（${st}）\nわたしに合う立ち回りは「${run}」でした🏍️\nあなたはだれタイプ？\n#爆走オート #爆走オート診断`;
+ const text=`爆走オート16タイプ診断の結果は「${NAME[code]}」タイプ！\n似ている選手は ${r.n}（${st}）\nわたしに合う立ち回りは「${run}」でした🏍️\nあなたはだれタイプ？\n#爆走オート #爆走オート診断 #オートレース`;
  const rurl=RES(code),xurl='https://x.com/intent/post?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(rurl);
  app.innerHTML=`<section class="res in">
  <div class="rhead"><p>あなたのタイプは</p><div class="ribbon lp">${esc(NAME[code])}</div></div>
