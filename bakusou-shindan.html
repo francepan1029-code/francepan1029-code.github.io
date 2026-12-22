@@ -457,12 +457,11 @@ function result(fx){
  <h2 class="sec">全16タイプ</h2>${g16(code)}
  </section>`;
  wb(app);
- /* Xのアプリを直接開く。アプリがないときは、Xのウェブの投稿画面へ */
- const xb=document.getElementById('xb');if(xb)xb.onclick=e=>{const ua=navigator.userAgent,msg=text+'\n'+rurl;
-  if(/Android/i.test(ua)){e.preventDefault();location.href='intent://twitter.com/intent/tweet?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(rurl)+'#Intent;scheme=https;package=com.twitter.android;S.browser_fallback_url='+encodeURIComponent(xurl)+';end';return}
-  if(/iPhone|iPad|iPod/i.test(ua)){e.preventDefault();const t=setTimeout(()=>{if(!document.hidden)location.href=xurl},1500);
-   document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(t)},{once:true});location.href='twitter://post?message='+encodeURIComponent(msg)}};
- const sh=document.getElementById('sh');if(sh)sh.onclick=async()=>{try{await navigator.share({title:'爆走オート16タイプ診断',text,url:rurl})}catch(e){if(e&&e.name!=='AbortError')location.href=xurl}};
+ /* Xでポスト：ふつうのリンク（x.com の投稿画面）だけで開く。
+     まえは Android・iPhone で Xのアプリを直接よび出す特別なリンクを使っていたが、
+     Xのアプリが入っていない端末や、アプリの中のブラウザでは「このアクションを実行できるアプリはありません」と出て ポストできなかった（2026-12-23 報告）。
+     ふつうのリンクなら、Xのアプリが入っていれば アプリで開き、入っていなければ ブラウザの 投稿画面が開く */
+  const sh=document.getElementById('sh');if(sh)sh.onclick=async()=>{try{await navigator.share({title:'爆走オート16タイプ診断',text,url:rurl})}catch(e){if(e&&e.name!=='AbortError')location.href=xurl}};
  document.getElementById('re').onclick=()=>{ans=[];ask(0)};
  window.scrollTo(0,0);
  const go=app.querySelector('.run path.go');if(go)go.style.setProperty('--L',Math.ceil(go.getTotalLength()+20));
