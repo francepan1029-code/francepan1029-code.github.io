@@ -9,11 +9,11 @@
 <meta property="og:title" content="あなたの走りは、どの選手？ 爆走オート16タイプ診断">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://francepan1029-code.github.io/bakusou-shindan.html">
-<meta property="og:image" content="https://francepan1029-code.github.io/bakusou-shindan-ogp.jpg">
+<meta property="og:image" content="https://francepan1029-code.github.io/bakusou-shindan-ogp2.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:description" content="15問・約1分。似ている選手と、逃げ・先行・差し・まくりのどれが合うかがわかる。">
-<link rel="preload" as="image" href="bakusou-shindan-kv.webp" fetchpriority="high">
+<link rel="preload" as="image" href="bakusou-shindan-kv2.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -40,8 +40,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 /* 選手の並び（白背景のまま） */
 .kv{display:block;width:100%;height:auto;margin:14px 0 0;border-radius:12px}
 .kvw{position:relative;margin:14px 0 0;border-radius:12px;overflow:hidden;background:#0b1230;isolation:isolate}
-.kvw .kv{margin:0;border-radius:0;transform-origin:62% 62%;animation:kvz 7s ease-in-out infinite alternate,kvs .11s steps(2) infinite}
-@keyframes kvz{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.09) translate(-1.5%,-1%)}}
+.kvw .kv{margin:0;border-radius:0;transform-origin:100% 60%;animation:kvz 7s ease-in-out infinite alternate,kvs .11s steps(2) infinite}
+@keyframes kvz{from{transform:scale(1)}to{transform:scale(1.035)}}
 @keyframes kvs{50%{translate:0 .6px}}
 .kvw .lt{position:absolute;width:calc(34% * var(--s,1));aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,250,215,.75) 0,rgba(255,236,170,.25) 30%,rgba(255,236,170,0) 62%);mix-blend-mode:screen;pointer-events:none;animation:lt 2.2s ease-in-out infinite}
 @keyframes lt{0%,100%{opacity:.55}45%{opacity:1}55%{opacity:.75}}
@@ -238,6 +238,9 @@ footer{color:var(--mute);border-top-color:#1c2766}
 .xbig{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:16px;border-radius:12px;background:#000;color:#fff;font-size:20px;font-weight:900;text-decoration:none;box-shadow:0 0 0 2px #fff,0 5px 0 2px #444}
 .xbig svg{width:24px;height:24px;flex:none}
 .sub svg{width:18px;height:18px;flex:none}
+
+/* 横長の 絵は、スマホでは 画面の はしから はしまで 使う（絵は 切らない） */
+@media(max-width:560px){.kvw{border-radius:0;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}}
 </style>
 </head>
 <body>
@@ -291,7 +294,7 @@ const Q=[
 ['予定が急に変わった','どう感じる？','ちょっと困る','むしろ楽しくなる','J']];
 const MILE={5:'いいペース！ 3分の1を通過',10:'最終周回へ。あと5問！',14:'ラスト1問！'};
 const ORDER=['ISTJ','ISFJ','INFJ','INTJ','ISTP','ISFP','INFP','INTP','ESTP','ESFP','ENFP','ENTP','ESTJ','ESFJ','ENFJ','ENTJ'];
-const KV='bakusou-shindan-kv.webp';
+const KV='bakusou-shindan-kv2.webp';
 const RUN={
 '逃げ':{sub:'スタートで前に出て、内を守る',d:'スタートで前に出て、内側を守ったまま逃げ切る走り。決めた走りをくずさない、あなたの落ち着きが生きます。',g:'スタートが決まった日。路面が安定した晴れの日。',w:'外から一気にまくられる展開。スタートの出遅れ。',t:'大時計の針が真上に来た瞬間にアクセル。1周目のカーブは内側に寄せて、カーブの速度を赤くしないこと。'},
 '先行':{sub:'序盤から前へ、押し切る',d:'序盤から自分で前へ出て、主導権をにぎったまま押し切る走り。迷わず動ける行動力が武器です。',g:'周回の少ないレース。まわりが様子見のとき。',w:'前半に飛ばしすぎて、後半にタイヤがたれる展開。',t:'前に出たら、早めに内側へ入る。タイヤの熱を見て、後半はカーブで無理をしないこと。'},
@@ -344,11 +347,11 @@ const XL='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" 
 const GO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>';
 const stOf=t=>R[t].st==='（引退）'?'元SG・師匠':R[t].st;
 const g16=me=>`<div class="g16 ${me?'dim':''}">${ORDER.map(t=>`<figure class="${t===me?'me':''}"><img src="${img(t,'fc')}" alt="" loading="lazy" width="160" height="160"><figcaption>${esc(R[t].n)}<small>${esc(stOf(t))}</small></figcaption></figure>`).join('')}</div>`;
-/* 火花：1号車・8号車の後輪あたりから、うしろへ飛ぶ */
+/* 火花：8号車・5号車・3号車の 足もとから 飛ぶ（2026-12-24 絵を 入れかえ） */
 function sparks(){
  const box=app.querySelector('.spk');if(!box||RM)return;
- const src=[[18,69],[31,72],[72,70]];
- const one=()=>{if(!box.isConnected)return;const s=src[Math.random()*3|0],e=document.createElement('i');
+ const src=[[33,87],[73,88],[89,82],[45,68]];
+ const one=()=>{if(!box.isConnected)return;const s=src[Math.random()*4|0],e=document.createElement('i');
   e.style.cssText=`left:${s[0]+Math.random()*3}%;top:${s[1]+Math.random()*2}%;--x:${-(20+Math.random()*60)}px;--y:${(Math.random()*30-6)}px;--d:${.45+Math.random()*.5}s`;
   box.appendChild(e);setTimeout(()=>e.remove(),1000);setTimeout(one,40+Math.random()*90)};
  for(let k=0;k<3;k++)setTimeout(one,k*60);
@@ -357,10 +360,9 @@ function top(){
  app.innerHTML=`<section class="in">
  <div class="brand"><span class="chk" aria-hidden="true"></span>めざせ賞金王！ 爆走オート</div>
  <h1 class="h1 lp"><span class="nb">あなたの走りは、</span><br><span class="nb r">どの選手？</span></h1>
- <div class="kvw"><img class="kv" src="${KV}" fetchpriority="high" decoding="async" width="1696" height="1472" alt="夜のレース場で、8台のオートレースが火花を散らしてカーブを走る絵">
-  <i class="lt" style="left:17%;top:20%"></i><i class="lt" style="left:68%;top:26%;--s:.7;animation-delay:.6s"></i><i class="lt" style="left:92%;top:25%;--s:.6;animation-delay:1.1s"></i>
+ <div class="kvw"><img class="kv" src="${KV}" fetchpriority="high" decoding="async" width="1800" height="600" alt="夜のレース場で、5号車を先頭に6台のオートレースが火花を散らしてカーブを走る絵">
   <div class="spd" aria-hidden="true"></div><div class="spk" aria-hidden="true"></div></div>
- <p class="lead">15の質問に答えると、16人のオートレーサーから、あなたに似た1人と、あなたに合う「立ち回り」がわかります。</p>
+ <p class="lead"><span class="nb">15の質問に答えると、</span><span class="nb">16人の</span><span class="nb">オートレーサーから、</span><span class="nb">あなたに似た1人と、</span><span class="nb">あなたに合う</span><span class="nb">「立ち回り」が</span><span class="nb">わかります。</span></p>
  <div class="board" aria-label="15問、約1分、登録なし"><div><small>質問</small><b>15<span>問</span></b></div><div><small>かかる時間</small><b>1<span>分</span></b></div><div><small>登場する選手</small><b>16<span>人</span></b></div></div>
  <button class="cta lp" id="st">スタート${GO}</button>
  <p class="hint">登録なし。結果は Xでシェアできます</p>
