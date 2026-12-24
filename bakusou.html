@@ -63,7 +63,7 @@ a{color:inherit}
 .lapb b.flip{animation:flip .45s cubic-bezier(.2,.9,.2,1)}
 @keyframes flip{from{transform:translateY(-60%);opacity:0}to{transform:none;opacity:1}}
 .lapb.goal{background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/10px 10px;border-left-color:#fff}
-.lapb.goal span,.lapb.goal b{background:#000;padding:0 4px}
+.lapb.goal span{display:none}.lapb.goal b{background:#000;padding:0 6px}
 .snd{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.35);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
 .snd svg{width:56%;height:56%}
 
@@ -430,20 +430,6 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
  </div>
 </div></section>
 
-<section class="sec sd" id="shindan"><div class="wrap">
- <div class="lapcard"><b class="bc">PIT IN</b><span>16タイプ診断</span></div>
- <h2 class="h2 dg"><span class="nb">あなたの走りは、</span><span class="nb">どの選手？</span></h2>
- <a class="sdk" href="bakusou-shindan.html" aria-label="16タイプ診断をはじめる"><img src="bakusou-shindan-kv2.webp" width="1800" height="600" alt="夜のレース場で、5号車を先頭に6台のオートレースが火花を散らしてカーブを走る絵" loading="lazy"></a>
- <div class="sdg">
-  <div class="sdf" aria-hidden="true"><img src="bakusou-shindan-fc-entp.webp" width="160" height="160" alt="" loading="lazy" style="--k:var(--c1)"><img src="bakusou-shindan-fc-enfp.webp" width="160" height="160" alt="" loading="lazy" style="--k:var(--c2)"><img src="bakusou-shindan-fc-istj.webp" width="160" height="160" alt="" loading="lazy" style="--k:var(--c3)"><img src="bakusou-shindan-fc-isfj.webp" width="160" height="160" alt="" loading="lazy" style="--k:var(--c4)"><img src="bakusou-shindan-fc-intj.webp" width="160" height="160" alt="" loading="lazy" style="--k:var(--c5)"><img src="bakusou-shindan-fc-esfp.webp" width="160" height="160" alt="" loading="lazy" style="--k:var(--c6)"><img src="bakusou-shindan-fc-infp.webp" width="160" height="160" alt="" loading="lazy" style="--k:var(--c7)"><img src="bakusou-shindan-fc-estj.webp" width="160" height="160" alt="" loading="lazy" style="--k:var(--c8)"></div>
-  <div>
-   <p class="sdt"><span class="nb">15の質問に答えると、</span><span class="nb">ゲームに出てくる</span><span class="nb">16人の選手から、</span><span class="nb">あなたに似た1人と、</span><span class="nb">あなたに合う</span><span class="nb">「立ち回り」が</span><span class="nb">わかります。</span></p>
-   <ul class="chips"><li>15問</li><li>約1分</li><li>登録なし</li></ul>
-   <a class="sdb dg" href="bakusou-shindan.html"><span>診断してみる</span><svg viewBox="0 0 10 14" aria-hidden="true"><path d="M2 1.5 8 7l-6 5.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-  </div>
- </div>
-</div></section>
-
 <section class="sec" id="venues" data-lap="2" style="background:var(--bg2)"><div class="wrap">
  <div class="lapcard"><b class="bc">LAP 4</b><span>中継先と地元の選手</span></div>
  <h2 class="h2 dg"><span class="nb">5つのレース場と、</span><span class="nb">養成所の走路。</span></h2>
@@ -471,6 +457,20 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
   </div>
  </div>
 </section>
+
+<section class="sec sd" id="shindan"><div class="wrap">
+ <div class="lapcard"><b class="bc">PIT IN</b><span>16タイプ診断</span></div>
+ <h2 class="h2 dg"><span class="nb">あなたの走りは、</span><span class="nb">どの選手？</span></h2>
+ <a class="sdk" href="bakusou-shindan.html" aria-label="16タイプ診断をはじめる"><img src="bakusou-shindan-kv2.webp" width="1800" height="600" alt="夜のレース場で、5号車を先頭に6台のオートレースが火花を散らしてカーブを走る絵" loading="lazy"></a>
+ <div class="sdg">
+  <div class="sdf" aria-hidden="true"><img src="bakusou-shindan-fc-entp.webp" width="160" height="160" alt="" loading="lazy" style="--k:var(--c1)"><img src="bakusou-shindan-fc-enfp.webp" width="160" height="160" alt="" loading="lazy" style="--k:var(--c2)"><img src="bakusou-shindan-fc-istj.webp" width="160" height="160" alt="" loading="lazy" style="--k:var(--c3)"><img src="bakusou-shindan-fc-isfj.webp" width="160" height="160" alt="" loading="lazy" style="--k:var(--c4)"><img src="bakusou-shindan-fc-intj.webp" width="160" height="160" alt="" loading="lazy" style="--k:var(--c5)"><img src="bakusou-shindan-fc-esfp.webp" width="160" height="160" alt="" loading="lazy" style="--k:var(--c6)"><img src="bakusou-shindan-fc-infp.webp" width="160" height="160" alt="" loading="lazy" style="--k:var(--c7)"><img src="bakusou-shindan-fc-estj.webp" width="160" height="160" alt="" loading="lazy" style="--k:var(--c8)"></div>
+  <div>
+   <p class="sdt"><span class="nb">15の質問に答えると、</span><span class="nb">ゲームに出てくる</span><span class="nb">16人の選手から、</span><span class="nb">あなたに似た1人と、</span><span class="nb">あなたに合う</span><span class="nb">「立ち回り」が</span><span class="nb">わかります。</span></p>
+   <ul class="chips"><li>15問</li><li>約1分</li><li>登録なし</li></ul>
+   <a class="sdb dg" href="bakusou-shindan.html"><span>診断してみる</span><svg viewBox="0 0 10 14" aria-hidden="true"><path d="M2 1.5 8 7l-6 5.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+ </div>
+</div></section>
 
 <footer><div class="wrap">
  <div><b class="dg">めざせ賞金王！ 爆走オート</b><br>主題歌「No Brake」<br>© 2026 焼きぷりんちゃん</div>
